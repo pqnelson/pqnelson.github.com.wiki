@@ -4,10 +4,6 @@ I write about random topics that are interesting.
 
 ==FAQ==
 
-====Why "Laughing-Octo-Nemesis"?====
-
-Because GitHub recommended it. No, seriously, GitHub recommended it, and I said "Meh, sure."
-
 ====Why Euler?====
 
 It has been said that:
