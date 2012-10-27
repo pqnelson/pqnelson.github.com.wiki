@@ -1,1 +1,7 @@
-Welcome to the laughing-octo-nemesis [[wiki]]!
+Welcome to the laughing-octo-nemesis wiki!
+
+==FAQ==
+
+====Why "Laughing-Octo-Nemesis"?====
+
+Because GitHub recommended it. No, seriously, GitHub recommended it, and I said "Meh, sure."
