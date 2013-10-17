@@ -1,0 +1,1 @@
+[MIX](http://en.wikipedia.org/wiki/MIX) appears to be a 12-bit processor.
