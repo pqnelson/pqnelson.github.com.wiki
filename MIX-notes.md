@@ -12,12 +12,12 @@ Now, as alluded to, the MIX architecture is 12-bit. Why? Because 2 MIX bytes are
 
 A variety of input and output devices are also included:
 
-* Tape units (devices 0...7).
-* Disk or drum units (devices 8...15).
-* Card reader (device 16).
-* Card punch (device 17).
-* Line printer (device 18).
-* Typewriter terminal (device 19).
-* Paper tape (device 20).
+* [Tape units](http://en.wikipedia.org/wiki/Tape_drive) (devices 0...7).
+* [Disk](http://en.wikipedia.org/wiki/Disk_storage) or [drum units](http://en.wikipedia.org/wiki/Drum_memory) (devices 8...15).
+* [Card reader](http://en.wikipedia.org/wiki/Punched_card_input/output) (device 16).
+* [Card punch](http://en.wikipedia.org/wiki/Keypunch) (device 17).
+* [Line printer](http://en.wikipedia.org/wiki/Line_printer) (device 18).
+* [Typewriter terminal](http://en.wikipedia.org/wiki/IBM_Selectric_typewriter#Use_as_a_computer_terminal) (device 19).
+* [Paper tape](http://en.wikipedia.org/wiki/Paper_tape) (device 20).
 
 These are too exotic and antiquated for me to really comment in any detail. So I'll examine each one in some detail over time.
