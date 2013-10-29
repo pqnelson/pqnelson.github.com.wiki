@@ -1,5 +1,5 @@
 ## Overview
-[MIX](http://en.wikipedia.org/wiki/MIX) appears to be a 12-bit processor. It was designed before the notion of a "Byte" was standardized.
+[MIX](http://en.wikipedia.org/wiki/MIX) appears to be a [Little Endian](http://en.wikipedia.org/wiki/Endianness#Little-endian) 12-bit processor. It was designed before the notion of a "Byte" was standardized.
 
 **Definition.** A binary MIX computer would have 6 bits per "MIX byte". (End of definition)
 
