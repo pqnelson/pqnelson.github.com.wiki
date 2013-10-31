@@ -21,3 +21,26 @@ A variety of input and output devices are also included:
 * [Paper tape](http://en.wikipedia.org/wiki/Paper_tape) (device 20).
 
 These are too exotic and antiquated for me to really comment in any detail. So I'll examine each one in some detail over time.
+
+### Instructions
+There are about half a dozen different "families" of instructions.
+
+**Loading operators:** load memory contents into a register.
+
+**Storing operators:** store subfield of register into memory.
+
+**Arithmetic operators:** `ADD`, `SUB`, `MUL`, `DIV`.
+
+**Address transfer operators:** use address as constant rather than reference in modifying registers.
+
+**Comparison operators:** MIX has a `CM` indicator (which has three values: `EQUAL`, `GREATER` or `LESS`), and these operators compare two registers and sets the `CM` indicator accordingly.
+
+**Jump operators:** controls the flow of the program.
+
+**Input-output operators:** interact with the block devices.
+
+**Conversion operators:** convert characters to numbers, and vice-versa.
+
+**Shift operators:** bitwise shift.
+
+**Miscellaneous operators:** `MOVE`, `NOP`, `HLT`.
