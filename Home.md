@@ -1,4 +1,4 @@
-I write about random topics that are interesting.
+I write about random topics that are interesting. So far I have some [notes about MIX](https://github.com/pqnelson/pqnelson.github.com/wiki/MIX-notes) and some [recommended reading links](https://github.com/pqnelson/pqnelson.github.com/wiki/Reading-List).
 
 ## FAQ
 
