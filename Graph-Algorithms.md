@@ -85,6 +85,8 @@ Some argue this algorithm was first used when Theseus entered the
 Labyrinth to kill the Minotaur. Ariadne contrived the algorithm, to make
 sure Theseus wouldn't get lost.
 
+You can see it in action at [YouTube!](http://www.youtube.com/watch?v=6OzpKm4te-E)
+
 **Goal.** Systematically search through a graph.
 
 **Idea.** Mimic maze exploration
