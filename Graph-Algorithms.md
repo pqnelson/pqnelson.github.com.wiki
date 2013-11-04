@@ -188,22 +188,22 @@ constant time and can find a path to `s` (if one exists) in time
 proportional to its length. (End of proposition)
   
 *Proof.* Well, `edgeTo[]` is parent-link representation of a tree rooted
- at `s`. We see the code implementation
- ```java
- public boolean hasPathTo(int v)
- { return marked[v]; }
- ```
- which is precisely a constant time algorithm. Then finding the path to
- `s` is implemented as
- ```java
- public Iterable<Integer> pathTo(int v)
- {
-     if (!hasPathTo(v)) return null;
-     Stack<Integer> path = new Stack<Integer>();
-     for (int x = v; x != s; x = edgeTo[x])
-         path.push(x);
-     path.push(s);
-     return path;
+at `s`. We see the code implementation
+```java
+public boolean hasPathTo(int v)
+{ return marked[v]; }
+```
+which is precisely a constant time algorithm. Then finding the path to
+`s` is implemented as
+```java
+public Iterable<Integer> pathTo(int v)
+{
+    if (!hasPathTo(v)) return null;
+    Stack<Integer> path = new Stack<Integer>();
+    for (int x = v; x != s; x = edgeTo[x])
+        path.push(x);
+    path.push(s);
+    return path;
 }
 ```
 where we see the `for()`-loop iterates once for each edge in the path,
