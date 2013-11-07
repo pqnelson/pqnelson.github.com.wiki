@@ -179,3 +179,170 @@ It takes two arguments: a state and an input symbol. Then
 Note: we always have a next state. But sometimes we have a "dead
 state". In tennis, when e.g. the server wins, the transition function
 would always return to the server.
+
+## Graph Representation of an Automaton
+
+We can represent an automaton using a graph, where the nodes represent
+the states and the arcs are the transitions. 
+
+An arc from state `p` to state `q` is labeled by the input symbols that
+have transitions from `p` to `q`. Usually, we have 1 arc, and just write
+out all the input symbols separated by a comma. So instead of two arrows
+`a:p->q` and `b:p->q`, we label one single arrow with `a,b`. (This is
+our own lazy convention)
+
+We have an arrow labeled "Start" to the start state.
+
+Final states are indicated by double circles.
+
+### Example: Strings ending in "-ing"
+
+Consider the automata that recognize strings ending in "-ing".
+
+We start with `Nothing`. We read character by character from the
+string. When we read an `i`, we change states to `Saw 'i'`. 
+
+If the next character is an `i`, we don't change states. On the other
+hand, if the next character is an `n`, we move to the `Saw 'in'`
+state. Otherwise, we return to the `Nothing` state.
+
+Once at `Saw 'in'`, we can move to the end state if the next character
+read is `g`. If it's an `i`, we go back to the `Saw 'i'`
+state. Otherwise, we go back to the `Nothing` start state.
+
+```
+digraph {
+    rankdir=LR;
+        
+    node [style="invis"]; start;
+    node [shape="doublecircle" style=""] "Saw -ing";
+        
+    node [style="" shape="circle"];
+    start -> "Nothing" [label="start"];
+    "Nothing" -> "Nothing" [label="Not 'i'"];
+    "Nothing" -> "Saw 'i'" [label="'i'"];
+    "Saw 'i'" -> "Nothing" [label="Not 'i' or 'n'"];
+    "Saw 'i'" -> "Saw 'in'" [label="'n'"];
+    "Saw 'in'" -> "Saw 'i'" [label="'i'"];
+    "Saw 'in'" -> "Nothing" [label="Not 'i' or 'g'"];
+    "Saw 'in'" -> "Saw -ing" [label="'g'"];
+    "Saw -ing" -> "Nothing" [label="Not 'i'"];
+    "Saw -ing" -> "Saw 'i'" [label="'i'"];
+}
+```
+
+### Example: Protocol for Sending Data
+
+The simplest protocol for sending data. We begin in the `Ready`
+state. Then we send data, transitioning to the `Sending` state via the
+`data in` transition.
+
+We have `Sending` state sent to itself via the `timeout`
+transition. Similarly, if `Sending` fails, then we have an `ack`
+transition to the `Ready` state.
+
+There is no final state, since this is designed to run forever.
+
+It's also incomplete, we should have a `timeout` transition on the
+`Ready` state, which would do nothing. We'd have a new `Error` state,
+which occurs if we try to run the `data in` on `Sending` or `ack` on
+`Ready`. The `Error` state would be terminal.
+
+```
+digraph {
+    rankdir=LR;
+        
+    node [style="invis"]; start;
+        
+    node [style="" shape="circle"];
+    start -> "Ready" [label="start"];
+    "Ready" -> "Sending" [label="data in"];
+    "Sending" -> "Sending" [label="timeout"];
+    "Sending" -> "Ready" [label="ack"];
+}
+```
+
+### Example: Binary Strings without duplicate 1s
+
+Recall our example of the language over `{0,1}` without two consecutive
+`1`s in the language. 
+
+We have an automata for this. State `A` is the string so far, which has
+no `11` nor does it end in `1`.
+
+The state `B` is the string so far, like `A`, except `B` ends with a
+single `1`.
+
+The state `C` is terminal but not and end state, because it has `11` as
+a substring. 
+
+```
+digraph {
+    rankdir=LR;
+        
+    node [style="invis"]; start;
+    node [shape="doublecircle" style=""] A, B;
+        
+    node [style="" shape="circle"];
+    start -> A [label="start"];
+    A -> B [label="1"];
+    A -> A [label="0"];
+    B -> A [label="0"];
+    B -> C [label="1"];
+    C -> C [label="0,1"];
+}
+```
+
+We could represent the automata as a table. The rows each correspond to
+one of the states. The columns correspond to input symbols. 
+
+Final states are starred. Start states have arrows pointing to it.
+
+|      |  0  |  1  |
+|  --- |:---:|:---:|
+|->*A  |  A  |  B  |
+|  *B  |  A  |  C  |
+|   C  |  C  |  C  |
+
+Remark (Convention).  We will represent ..., w, x, y, z are
+strings. Similarly, a, b, c, ... are single symbol input. (End of
+Remark).
+
+## Extended Transition Function
+
+We describe the effect of a string of inputs on a DFA by extending δ to
+a state and a string.
+
+The intuition is we write δ(q, abc) = δ(δ(δ(q,a),b),c). So looking at
+the graph, we start at the node `q`, then follow the arcs `a`, then `b`,
+then `c`.
+
+(This notation is counter-intuitive to mathematicians, because we ought
+to be composing the partial functions δ(-,c)∘δ(-,b)∘δ(-,a) and it would
+have been more intuitive to write δ(-,c∘b∘a) or something like that. But
+meh, conventions are arbitrary anyways.)
+
+
+## Language of a DFA
+
+If `A` is an automaton, then `L(A)` is its language.
+
+For a Deterministic Finite Automaton `A`, its language `L(A)` is the set
+of strings labeling paths from the start state to a final state. Or more
+precisely, `L(A)` is the set of strings `w` such that δ(`q0`,`w`) is in
+`F`, the set of final states.
+
+### Example: Binary Strings without 11
+
+Consider the automaton for the language over `{0,1}` which does not
+include any substring `11`. The language it produces consists of the
+strings `w` such that `w` does not have two consecutive `1`'s. (If it
+had two consecutive `1`'s, the string would transition `A` to `C`, and
+`C` is not a final state!)
+
+So the automaton *generates* the desired language.
+
+*Remark.* Often, to prove results about automata, we will prove two sets
+are the same. For this example, one set is "The language of the DFA"
+and the other is "The set of strngs of 0's and 1's with no consecutive
+1's". (End of Remark)
