@@ -428,10 +428,86 @@ public class CC
 }
 ```
 
+# Challenges
+
+Lets consider different problems with graph processing, and try to
+develop intuitions for what problems are easy and which are difficult.
+
+## Example
+
+**Definition.** A graph is "bipartite" if we can divide the vertices
+into two subsets, say `W` and `X`, such that each edge connects a vertex
+in `W` to a vertex in `X`. (End of definition)
+
+So, no edge connects a vertex in `X` to another vertex in `X`. The
+subgraph consisting of vertices `X` is totally disconnected. And
+likewise the subgraph consisting of vertices `W` is totally
+disconnected. 
+
+**Problem:** Is a graph bipartite?
+
+There is a simple Depth-First Search solution.
+
+## Example: Find a Cycle
+
+**Problem:** Does a given graph contain a cycle or not?
+
+Again, a depth-first search solution may be constructed. 
+
+## Seven Bridges of Konigsberg
+
+Euler posed this problem in 1736:
+
+> ... in Konigsberg in Prussia, there is an island *A*, called the
+  Kneiphof; the river wihch surrounds it is divided into two
+  branches...and these branches are crossed by seven bridges. Concerning
+  these bridges, it was asked whether anyone could arrange a route in
+  such a way that he could cross each bridge once and only once.
+
+Each bridge is represented by an edge, the island and banks are vertices.
+
+So the graph representation of this might be given by the graphviz code:
+
+```
+graph {
+    C -- A;
+    A -- C;
+    {rank=same; A; D;}
+    A -- B;
+    B -- A;
+    C -- D;
+    B -- D;
+}
+```
+
+**Euler tour.** Is there a (general) cycle that uses each edge exactly once?
+
+*Answer:* Yes! But only iff the graph is connected *and* all vertices
+have an *even* degree.
+
+But the problem is *finding* one explicitly. 
+
+## Example: Traveling Salesman
+
+**Problem:** What if we want to find a cycle which visits each vertex
+exactly once?
+
+This problem is *intractable*. It's an NP-complete problem. No one knows
+an efficient solution for this problem for large graphs.
+
+## Example: Graph Isomorphism
+
+**Problem:** Given two graphs, are they identical except for vertex
+names?
+
+Well, no one knows how to classify this problem! It may be easy, or
+unsolveable. We can't show it either way. 
+
 # References
 
 * David Eppstein's [Lecture notes for February 15, 1996](http://www.ics.uci.edu/~eppstein/161/960215.html)
   for UC Irvine's ICS 161: Design and Analysis of Algorithms.
-* Kevin Wayne and Robert Sedgewick's *Algorithms*.
+* Kevin Wayne and Robert Sedgewick's *Algorithms*. Fourth ed. See
+  chapter 4, section 1.
 * CLRS *Algorithms*. Third ed. See sections 22.2 (Breadth-first search)
   and 22.3 (Depth-first search)
