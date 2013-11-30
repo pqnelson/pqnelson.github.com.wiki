@@ -50,7 +50,7 @@ The famous continued fraction for the Golden ratio is quite simple [1; 1, 1, 1, 
 (define :golden-ratio (phi 36))
 ```
 
-### Tangent Function
+### Tangent and other Trigonometric Functions
 We can compute special functions as continued fractions, for example:
 
 ```scheme
@@ -60,6 +60,39 @@ We can compute special functions as continued fractions, for example:
     (lambda (i) (- (* 2 i) 1))
     k))
 ```
+We can consider sine as a continued fraction, then use the identity `(= (cos x) (sin (- (/ :pi 2) x)))` to compute cosine:
+```scheme
+(define (sin-cf-a x k)
+  (cond
+    ((= k 1) x)
+    ((= k 2) (square x))
+    (else (* (* 2 (- k 2)) (+ (* 2 (- k 2)) 1) (square x)))))
+
+(define (sin-cf-b x k)
+  (if (= k 1)
+    1
+    (- (* (* 2 (- k 1)) (+ (* 2 (- k 1)) 1))
+       (square x))))
+
+(define :2pi (* 2 :pi))
+
+(define (sin-cf x k)
+  (generalized-cont-frac
+    (lambda (j) (sin-cf-a x j))
+    (lambda (j) (sin-cf-b x j))
+    k))
+
+(define (sin x)
+  (sin-cf 
+    (- x (quotient x :2pi)) 
+    (min 10 (* 10 (inc (ceiling (abs x)))))))
+
+(define :pi/2 (/ :pi 2))
+
+(define (cos x)
+  (sin (- :pi/2 x)))
+```
+We do a crude form of range reduction when computing sine, it could (and should) be improved in the future.
 
 ### ArcTangent Function
 The inverse tangent function ("arc-tangent" function) can be computed using continued fractions as well. There are two different ways to do it. Euler gives us one approach:
@@ -81,4 +114,139 @@ The inverse tangent function ("arc-tangent" function) can be computed using cont
 ;; see, e.g., http://en.wikipedia.org/wiki/Computing_%CF%80#Other_classical_formulae
 (define :pi (+ (* 20.0 (euler-arctan (/ 1 7) 20))
                (* 8.0 (euler-arctan (/ 3 79) 20))))
+```
+
+# Exponentiation
+
+Exponentiation occurs quite frequently in mathematics, so we should probably implement it. We note the identity `b^(-n)=(1/b)^n` is implemented, but the following implementation works if and only if `n` is an integer.
+```scheme
+(define (even? n) 
+  (= (remainder n 2) 0))
+
+(define (fast-expt b n)
+  (cond
+    ((= n 0) 1)
+    ((< n 0) (fast-expt (/ 1 b) (- n))))
+    (else (* (if (even? n) 1 b) 
+             (fast-expt (* b b) (quotient n 2))))))
+```
+What do we do for fractional `n`?
+
+## Exponential Function
+
+We use Euler's constant as the base, then use the natural logarithm to modify the exponent. We introduce the exponential function as a continued fraction (see, e.g., [wikipedia](https://en.wikipedia.org/wiki/Exponential_function#Continued_fractions_for_ex)):
+```scheme
+(define (euler-exp-a z k)
+  (if (= 1 k)
+    (* 2 z)
+    (square z)))
+
+(define (euler-exp-b z k)
+  (+ 2
+    (if (= 1 k)
+      (- z)
+      (* (- k 1) 4))))
+
+(define (exp-cf z k)
+  (+ 1.0
+    (generalized-cont-frac
+      (lambda (j) (euler-exp-a z j))
+      (lambda (j) (euler-exp-b z j))
+      k)))
+```
+We can combine the continued fraction and the "old-fashioned power" function to get a better exponential function:
+```scheme
+(define (exp z)
+  (* (fast-expt :e (truncate z))
+     (exp-cf (- z (truncate z)) 8)))
+
+(assert (= (exp-cf 1 8) :e))
+(assert (= (exp 1) :e))
+```
+Well, really, this is partially true. It's true for *real* `z`. To implement the exponential function for *complex* `z`, we would have
+```scheme
+(define (real-exp z)
+  (* (fast-expt :e (truncate z))
+     (exp-cf (- z (truncate z)) 8)))
+
+(define (exp z)
+  (if (complex? z)
+    (* (real-exp (real-part z))
+       (+ (cos (imag-part z))
+          (* +i (sin (imag-part z)))))
+    (real-exp z)))
+```
+## Hyperbolic Trigonometric Functions
+We can easily implement hyperbolic trigonometric functions now that we have the exponential:
+```scheme
+(define (sinh x)
+  (/ (- (exp x)
+        (exp (- x)))
+     2))
+
+(define (cosh x)
+  (/ (+ (exp x)
+        (exp (- x)))
+     2))
+
+(define (tanh x)
+  (/ (sinh x)
+     (cosh x)))
+```
+## Logarithms
+
+We use Newton's method for calculating the natural logarithm, but with some precautions: namely, we have a "counter limit" (we iterate at most 20 times):
+```scheme
+(define (newtons-method f deriv guess n)
+  ((lambda (iterate)
+     (if (or (> n 20) (< iterate 1e-16))
+       guess
+       (newtons-method f deriv (- guess iterate) (inc n))))
+   (/ (f guess) (deriv guess))))
+```
+Then we just use this to figure out the natural logarithm, since `(exp (ln x))` is identical with `x`. So given `c`, we compute its natural logarithm by finding the root to the function `(lambda (x) (- (exp x) c))`.
+
+We do some simplifications, namely, we precompute `ln 1` is zero, and we recursively factor out multiples of 10 until we get a "small enough number".
+```scheme
+(define :ln-10 (ln 10))
+
+(define (ln c)
+  (cond ((= c 1) 0)
+    ((> c 10) (+ :ln-10 (ln (/ c 10))))
+    (else (newtons-method (lambda (x) (- (exp x) c)) exp (/ c 2) 0))))
+```
+We can use the law of logarithms to implement logarithms in other bases, e.g.,
+```scheme
+(define :ln-2 (ln 2)
+
+;; base-2 logarithm
+(define (lg x)
+  (/ (ln x) :ln-2))
+
+;; base-10 logarithm
+(define (log x)
+  (/ (ln x) :ln-10))
+```
+# Factorials and Friends
+
+We have the run-of-the-mill factorial function:
+
+```scheme
+(define (factorial n)
+  (fact-iter 1 1 n))
+
+(define (fact-iter product counter max-count)
+  (if (> counter max-count) 
+    product 
+    (fact-iter (* counter product) (inc counter) max-count)))
+```
+
+This allows us to write the binomial coefficient:
+```scheme
+(define (choose n k)
+  (if (> k n)
+    0
+    (/ (factorial n) 
+       (* (factorial k) 
+          (factorial (- n k))))))
 ```
