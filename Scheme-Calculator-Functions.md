@@ -2,6 +2,8 @@
 
 These are some dirty tricks for some interactive Scheme calculations.
 
+**Conventions:** We indicate a mathematical constant by prepending a colon to the identifier. So, for example, `:pi` refers to the mathematical constant approximately 3.141, `:e` refers to Euler's constant, `:golden-ratio` refers to...well, you get the idea.
+
 ## Continued Fractions
 
 I took a more general approach than SICP, using Generalized continued fractions explicitly (SICP uses them implicitly and it is mildly confusing).
@@ -94,7 +96,7 @@ We can consider sine as a continued fraction, then use the identity `(= (cos x) 
 ```
 We do a crude form of range reduction when computing sine, it could (and should) be improved in the future.
 
-### ArcTangent Function
+### ArcTangent Function and other Inverse Trigonometric Functions
 The inverse tangent function ("arc-tangent" function) can be computed using continued fractions as well. There are two different ways to do it. Euler gives us one approach:
 ```scheme
 (define (euler-arctan z k)
@@ -110,10 +112,31 @@ The inverse tangent function ("arc-tangent" function) can be computed using cont
         (- (- (* 2 j) 1)
            (* (- (* 2 j) 3) (square z)))))
     k))
+```
+We use various identities with the arctangent function to "reduce the range".
+```scheme
+(define (arctan x)
+  (if (> (abs x) 10) 
+    (- :pi/2 (arctan (/ 1 x)))
+    (if (> (abs x) 0.9)
+      (* 2 (euler-arctan
+             (/ x (+ 1 (sqrt (inc (square x)))))
+             25))
+      (euler-arctan x 25))))
+```
+Now, we can use the arctangent to compute the arc-sine and arc-cosine functions.
+```scheme
+(define (arcsin x)
+  (* 2 
+     (arctan (/ x (+ 1 (sqrt (- 1 (square x))))))))
+
+(define (arccos x)
+  (- :pi/2
+     (arcsin x)))
 
 ;; see, e.g., http://en.wikipedia.org/wiki/Computing_%CF%80#Other_classical_formulae
-(define :pi (+ (* 20.0 (euler-arctan (/ 1 7) 20))
-               (* 8.0 (euler-arctan (/ 3 79) 20))))
+(define :pi (+ (* 20.0 (arctan (/ 1 7)))
+               (* 8.0 (arctan (/ 3 79)))))
 ```
 
 # Exponentiation
@@ -170,7 +193,8 @@ Well, really, this is partially true. It's true for *real* `z`. To implement the
      (exp-cf (- z (truncate z)) 8)))
 
 (define (exp z)
-  (if (complex? z)
+  (if (and (number? z)
+           (not (real? z)))
     (* (real-exp (real-part z))
        (+ (cos (imag-part z))
           (* +i (sin (imag-part z)))))
@@ -208,12 +232,20 @@ Then we just use this to figure out the natural logarithm, since `(exp (ln x))` 
 
 We do some simplifications, namely, we precompute `ln 1` is zero, and we recursively factor out multiples of 10 until we get a "small enough number".
 ```scheme
-(define :ln-10 (ln 10))
+(define (ln-iterate c)
+  (newtons-method 
+    (lambda (x) (- (exp x) c)) 
+    exp
+    (/ c 2) 
+    0))
+
+(define :ln-10 (ln-iterate 10))
 
 (define (ln c)
-  (cond ((= c 1) 0)
-    ((> c 10) (+ :ln-10 (ln (/ c 10))))
-    (else (newtons-method (lambda (x) (- (exp x) c)) exp (/ c 2) 0))))
+  (cond 
+    ((= c 1) 0)
+    ((> c 10) (+ (ln (/ c 10)) :ln-10))
+    (else (ln-iterate c))))
 ```
 We can use the law of logarithms to implement logarithms in other bases, e.g.,
 ```scheme
