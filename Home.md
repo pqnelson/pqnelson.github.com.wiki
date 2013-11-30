@@ -21,6 +21,24 @@ Gautschi continues (pg 31, emphasis mine)
 
 I find these qualities very admirable.
 
+##### Euler's Rules
+
+Jeffrey Lagrias writes in "Euler's constant: Euler's work and modern developments" [pg 28](http://arxiv.org/abs/1303.1856)
+
+> To conclude our discussion of Euler's work, it seems useful to contemplate the approach to research used by Euler in his long successful career. C. Truesdell [303, Essay 10], [304, pp. 91–92], makes the following observations about the methods used by Euler, his teacher Johann Bernoulli, and Johann’s teacher and brother Jacob Bernoulli.
+>
+> 1. Always attack a special problem. If possible solve the special problem in a way that leads to a general method.
+>
+> 2. Read and digest every earlier attempts at a theory of the phenomenon in question.
+>
+> 3. Let a key problem solved be a father to a key problem posed. The new problem finds its place on the structure provided by the solution of the old; its solution in turn will provide further structure.
+>
+> 4. If two special problems solved seem cognate to each other, try to unite them in a general scheme. To do so, set aside the differences, and try to build a structure on the common features.
+>
+> 5. Never rest content with an imperfect or incomplete argument. If you cannot complete and perfect it yourself, lay bare its flaws for others to see.
+>
+> 6. Never abandon a problem you have solved. There are always better ways. Keep searching for them, for they lead to a fuller understanding. While broadening, deepen and simplify. 
+
 #### Why Puzzles?
 
 My interest lies in puzzles and playing with examples. Arnold notes ("Polymathematics", pg 2)
