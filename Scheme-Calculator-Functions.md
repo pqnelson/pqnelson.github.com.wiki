@@ -414,3 +414,31 @@ This allows us to write the binomial coefficient:
        (* (factorial k) 
           (factorial (- n k))))))
 ```
+
+### Stirling Numbers
+We can now compute Stirling numbers. We introduce the `sum` function:
+```scheme
+(define (sum term a next b)
+  (define (iter a result)
+    (if (> a b)
+      result
+      (iter (next a) (+ (term a) result))))
+  (iter a 0))
+```
+Then we can construct Stirling numbers of the second kind:
+```scheme
+(define (stirling-s2 n k)
+  (cond
+    ((> k n) 0)
+    ((zero? k) (if (zero? n) 1 0))
+    ((= k 1) 1)
+    ((= n k) 1)
+    (else (sum (lambda (j)
+                 (/ (* (if (even? (- k j)) 1 -1) 
+                       (fast-expt j (- n 1)))
+                    (* (factorial (- j 1))
+                       (factorial (- k j)))))
+                1
+                inc
+                k))))
+```
