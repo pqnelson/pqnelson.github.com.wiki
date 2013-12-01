@@ -33,6 +33,16 @@ It's mildly cavalier to treat infinity like a number, but meh the nervous progra
 
 One disadvantage is that we cannot say `(= x :+inf.0)` for example, Scheme will throw a fit. Instead, we can test indirectly for finiteness.
 
+## Floating Point Equality
+We can't always use `(= a b)` to test equality for floating point numbers `a` and `b`. Instead, following Donald Knuth (as in his *TAOCP* vol 2), we say `(float= a b)` if and only if `(<= (abs (- a b)) (* tol (abs a)))` and `(<= (abs (- a b)) (* tol (abs b)))`. Usually `tol` is machine epsilon. We see these two conditions hold if the absolute difference is less than `(* tol (min (abs a) (abs b)))`. This is our definition!
+```scheme
+(define (float= a b)
+  (<= 
+    (/ (abs (- a b))
+       (/ (+ 1.0 (min (abs a) (abs b))) 2))
+    1e-16))
+```
+
 ## Continued Fractions
 
 I took a more general approach than SICP, using Generalized continued fractions explicitly (SICP uses them implicitly and it is mildly confusing).
@@ -285,11 +295,11 @@ We can easily implement hyperbolic trigonometric functions now that we have the 
 ```
 ## Logarithms
 
-We use Newton's method for calculating the natural logarithm, but with some precautions: namely, we have a "counter limit" (we iterate at most 20 times):
+We use Newton's method for calculating the natural logarithm, but with some precautions: namely, we have a "counter limit" (we iterate at most 53 times):
 ```scheme
 (define (newtons-method f deriv guess n)
   ((lambda (iterate)
-     (if (or (> n 20) (< iterate 1e-16))
+     (if (or (> n 53) (float= (- guess iterate) guess))
        guess
        (newtons-method f deriv (- guess iterate) (inc n))))
    (/ (f guess) (deriv guess))))
@@ -362,6 +372,24 @@ We can also consider the inverse hyperbolic trigonometric functions:
            (- 1 x)))
     2))
 ```
+# Squareroots
+We can use Newton's method to quickly implement the squareroot, since it's essentially the root to the problem `(identical? (sqrt x) (- (square z) x))`. So we have:
+```scheme
+(define (real-sqrt x)
+  (if (negative? x) 
+    (* +i (real-sqrt (abs x)))
+    (newtons-method
+      (lambda (t) (- (square t) x))
+      (lambda (t) (* 2 t))
+      (/ (inc x) 2)
+      0)))
+
+(define (sqrt x)
+  (if (complex-number? x)
+    (* (real-sqrt (magnitude x))
+      (exp (* +i (angle x) (/ 1 2))))
+    (real-sqrt x)))
+```
 # Factorials and Friends
 
 We have the run-of-the-mill factorial function:
@@ -375,6 +403,7 @@ We have the run-of-the-mill factorial function:
     product 
     (fact-iter (* counter product) (inc counter) max-count)))
 ```
+This is actually horribly inefficient for large `n`.
 
 This allows us to write the binomial coefficient:
 ```scheme
