@@ -300,7 +300,7 @@ We use Newton's method for calculating the natural logarithm, but with some prec
 (define (newtons-method f deriv guess n)
   ((lambda (iterate)
      (if (or (> n 53) (float= (- guess iterate) guess))
-       guess
+       (- guess iterate)
        (newtons-method f deriv (- guess iterate) (inc n))))
    (/ (f guess) (deriv guess))))
 ```
@@ -372,17 +372,18 @@ We can also consider the inverse hyperbolic trigonometric functions:
            (- 1 x)))
     2))
 ```
-# Squareroots
+# Square Roots
 We can use Newton's method to quickly implement the squareroot, since it's essentially the root to the problem `(identical? (sqrt x) (- (square z) x))`. So we have:
 ```scheme
 (define (real-sqrt x)
-  (if (negative? x) 
-    (* +i (real-sqrt (abs x)))
-    (newtons-method
-      (lambda (t) (- (square t) x))
-      (lambda (t) (* 2 t))
-      (/ (inc x) 2)
-      0)))
+  (cond
+   ((negative? x) (* +i (real-sqrt (abs x))))
+   ((> (abs x) 100) (* 10 (real-sqrt (/ x 100))))
+   (else (newtons-method
+           (lambda (t) (- (square t) x))
+           (lambda (t) (* 2 t))
+           (/ (inc x) 2)
+           0))))
 
 (define (sqrt x)
   (if (complex-number? x)
