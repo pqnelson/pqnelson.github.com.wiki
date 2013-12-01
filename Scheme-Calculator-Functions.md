@@ -390,6 +390,7 @@ We can use Newton's method to quickly implement the squareroot, since it's essen
       (exp (* +i (angle x) (/ 1 2))))
     (real-sqrt x)))
 ```
+This is actually more precise than if we use floating point arithmetic. For example, `(sqrt 2)` gives us `886731088897/627013566048` -- we should note `(- (square (sqrt 2)) 2)` is about `-2.5e-24`. Similarly, `(- (square (sqrt 3)) 3)` gives us about `-6e-18`. This is beyond machine precision!
 # Factorials and Friends
 
 We have the run-of-the-mill factorial function:
