@@ -3,3 +3,6 @@
 
 # Logic
 [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
+
+# Algorithms
+[Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
