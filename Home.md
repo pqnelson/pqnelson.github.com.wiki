@@ -51,6 +51,34 @@ At a conference, Arnold remarked ("From Hilbert's Superposition Problem to Dynam
 *The Arnoldfest (Toronto, 1997)*, Fields Inst. Commun. **24**; Providence, American Mathematical Society, 1999, pg 1):
 >When you are collecting mushrooms, you only see the mushroom itself. But if you are a mycologist, you know that the real mushroom is in the earth. There's an enormous thing down there, and you just see the fruit, the body that you eat. In mathematics, the upper part of the mushroom corresponds to theorems that you see, but you don't see the things that are below, that is: *problems, conjectures, mistakes, ideas*, etc.
 
+# Blink Tag
+
+No one supports the blink tag anymore. So, to annoy people, you need the following CSS3 code:
+
+```css
+@keyframes         blink {
+  0% { opacity:1; } 75% { opacity:1; } 76% { opacity:0; } 100% { opacity:0; }}
+@-webkit-keyframes blink {
+  0% { opacity:1; } 75% { opacity:1; } 76% { opacity:0; } 100% { opacity:0; }}
+@-moz-keyframes    blink {
+  0% { opacity:1; } 75% { opacity:1; } 76% { opacity:0; } 100% { opacity:0; }}
+@-ms-keyframes     blink {
+  0% { opacity:1; } 75% { opacity:1; } 76% { opacity:0; } 100% { opacity:0; }}
+@-o-keyframes      blink {
+  0% { opacity:1; } 75% { opacity:1; } 76% { opacity:0; } 100% { opacity:0; }}
+
+blink, .blink {
+  text-decoration:   inherit;
+  animation:         blink 0.75s ease-in infinite alternate;
+  -webkit-animation: blink 0.75s ease-in infinite alternate;
+  -moz-animation:    blink 0.75s ease-in infinite alternate;
+  -ms-animation:     blink 0.75s ease-in infinite alternate;
+  -o-animation:      blink 0.75s ease-in infinite alternate;
+}
+```
+
+This isn't original, I took from somewhere...but I forgot where...
+
 # References
 
 - [The C++ Annotations](http://www.icce.rug.nl/documents/cplusplus/)
