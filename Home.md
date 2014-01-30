@@ -54,3 +54,4 @@ At a conference, Arnold remarked ("From Hilbert's Superposition Problem to Dynam
 # References
 
 - [The C++ Annotations](http://www.icce.rug.nl/documents/cplusplus/)
+- [A Lisp Interpreter in 90 lines of C++](http://howtowriteaprogram.blogspot.com/2010/11/lisp-interpreter-in-90-lines-of-c.html)
