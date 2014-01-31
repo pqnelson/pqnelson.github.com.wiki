@@ -45,7 +45,13 @@ A 3.5-floppy disk has: 18 sectors per track, 80 tracks per head, 2 heads,
 and 1 cylinder. Hence there are a total of 160 tracks on a floppy disk.
 This gives us 2880 sectors. We get a grand total of: 1,474,560 bytes on
 the floppy disk (or 1440 kilobytes, or 1.40625 megabytes).
-Once upon a time, that was seen as all you'd ever need... (End of Example)
+Once upon a time, that was seen as all you'd ever need... 
+
+*Puzzle.* What's the smallest number of bits needed to address every sector
+of a floppy disk?
+
+*Solution.* We need `lg(2880)` bits, which is approximately 11.4918530963 bits;
+so a 12-bit number would do it. (End of Example)
 
 ### Master Boot Record
 
@@ -78,7 +84,9 @@ What does a partition entry look like? Generically, it is:
 ## Logical Block Addressing
 
 Rather than using an ordered triple to address a sector, it would be
-better to use a single number.
+better to use a single number. As we saw, we needed 12 bits to label
+each sector on a floppy disk, but can we translate any given 12-bit
+number into a CHS tripe?
 
 Fortunately, we can do it!
 
