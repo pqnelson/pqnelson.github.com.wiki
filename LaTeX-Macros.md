@@ -4,6 +4,7 @@
 
 Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{}` macros, other times (e.g. `article`) it doesn't. But I'd like to have the information be present.
 ```latex
+\makeatletter
 \@ifundefined{email}
   \usepackage[12hr,us]{datetime}
   \author{Alex Nelson%
@@ -14,14 +15,20 @@ Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{
   \author{Alex Nelson}
   \email{pqnelson@gmail.com}
 \fi
+\makeatother
 ```
 # Arxiv Link
 
 When I cite an article, I'd like to cite ArXiv as `\arXiv{category/number}` for older papers and `\arXiv[category]{number}` for newer articles. 
 ```latex
+\makeatletter
+\@ifundefined{href}
+  \usepackage{hyperref}
+\fi
 \def\arXiv{\@ifnextchar[{\@arXivWith}{\@arXivWithout}}
 \def\@arXivWith[#1]#2{\texttt{\href{http://arxiv.org/abs/#2}{arXiv:#2} [#1]}}
 \def\@arXivWithout#1{\texttt{\href{http://arxiv.org/abs/#1}{arXiv:#1}}}
+\makeatother
 ```
 # Dangerous Bend
 
