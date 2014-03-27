@@ -1,5 +1,16 @@
 (Another draft for a post)
 
+**Contents**
+
+* [Author Information]("#author-info")
+* [ArXiv Link]("#arxiv")
+* [Dangerous Bend]("#dbend")
+* [Metapost Graphics]("#metapost")
+* [Symbols]("#symbols")
+  * [Calculus Related]("#symbols-calculus")
+  * [Set Theory Notation]("#symbols-set")
+
+<a name="author-info" />
 # Author Information
 
 Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{}` macros, other times (e.g. `article`) it doesn't. But I'd like to have the information be present.
@@ -17,6 +28,7 @@ Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{
 \fi
 \makeatother
 ```
+<a name="arxiv" />
 # Arxiv Link
 
 When I cite an article, I'd like to cite ArXiv as `\arXiv{category/number}` for older papers and `\arXiv[category]{number}` for newer articles. 
@@ -30,6 +42,7 @@ When I cite an article, I'd like to cite ArXiv as `\arXiv{category/number}` for 
 \def\@arXivWithout#1{\texttt{\href{http://arxiv.org/abs/#1}{arXiv:#1}}}
 \makeatother
 ```
+<a name="dbend" />
 # Dangerous Bend
 
 A variation on Bourbaki's Dangerous Bend symbol. I make the font-size smaller, and have some extra whitespace padding the "dangerous thinking".
@@ -48,6 +61,7 @@ A variation on Bourbaki's Dangerous Bend symbol. I make the font-size smaller, a
 \hbox to0pt{\hskip-\hangindent\dbend\kern2pt\dbend\hfill}\small\ignorespaces}%
 {\medbreak\par}
 ```
+<a name="metapost" />
 # Metapost Graphics
 I use some variety of `pdflatex` when compiling, which throws errors when I use Metapost generated graphics. The workaround this:
 ```latex
@@ -57,8 +71,10 @@ I use some variety of `pdflatex` when compiling, which throws errors when I use 
 \DeclareGraphicsRule{*}{mps}{*}{}
 \fi
 ```
+<a name="symbols" />
 # Symbols
 I standardize my notation using macros.
+<a name="symbols-calculus"> 
 ## Calculus Related
 I stole these from Springer-Verlag's monograph document class.
 ```latex
@@ -73,7 +89,7 @@ Also note for integrals, we should write:
 ```latex
 F(x) = \int f(x)\,\D x
 ```
-
+<a name="symbols-set" />  
 ## Set Theory Related
 To simplify some set theory related notation, we write:
 
