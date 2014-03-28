@@ -2,13 +2,13 @@
 
 **Contents**
 
-* [Author Information]("#author-info")
-* [ArXiv Link]("#arxiv")
-* [Dangerous Bend]("#dbend")
-* [Metapost Graphics]("#metapost")
-* [Symbols]("#symbols")
-  * [Calculus Related]("#symbols-calculus")
-  * [Set Theory Notation]("#symbols-set")
+* [Author Information](#author-info)
+* [ArXiv Link](#arxiv)
+* [Dangerous Bend](#dbend)
+* [Metapost Graphics](#metapost)
+* [Symbols](#symbols)
+  * [Calculus Related](#symbols-calculus)
+  * [Set Theory Notation](#symbols-set)
 
 <a name="author-info" />
 # Author Information
