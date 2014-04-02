@@ -3,12 +3,14 @@
 **Contents**
 
 * [Author Information](#author-info)
+* [Chunk](#chunk)
 * [ArXiv Link](#arxiv)
 * [Dangerous Bend](#dbend)
 * [Metapost Graphics](#metapost)
 * [Symbols](#symbols)
   * [Calculus Related](#symbols-calculus)
   * [Set Theory Notation](#symbols-set)
+  * [Physics-related Notation](#symbols-physics)
 
 <a name="author-info" />
 # Author Information
@@ -25,9 +27,46 @@ Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{
 \else
   \author{Alex Nelson}
   \email{pqnelson@gmail.com}
+  \urladdr{http://notebk.googlecode.com}
 \fi
 \makeatother
 ```
+<a name="chunk" />
+# Chunking
+
+I like to write notes with an outline in mind. I usually have self-contained "chunks", usually numbered and sometimes with a summary in bold.
+
+```latex
+\makeatletter
+
+\@ifundefined{@addpunct}{
+  \def\@addpunct#1{\ifnum\spacefactor>\@m \else#1\fi}
+  }{}
+
+\newcounter{chunk@ctr}
+
+\newcommand\M{\medbreak\noindent%
+  \refstepcounter{chunk@ctr}%
+  \textbf{\thechunk@ctr\@addpunct{.}}\quad\ignorespaces}
+
+% deprecated macro:
+% \newcommand\N[1]{\M\textbf{#1\@addpunct{.}}\quad\ignorespaces}
+
+% superior implementation:
+
+\def\N{\@ifstar
+        \NStar%
+        \NNoStar%
+}
+\def\NStar#1{\medbreak\noindent\textbf{#1\@addpunct{.}\quad}\ignorespaces}
+\def\NNoStar#1{\M\textbf{#1\@addpunct{.}\quad}\ignorespaces}
+
+% permits writing \N*{Un-numbered chunk} for a chunk
+% without a numeric label!
+
+\makeatother
+```
+
 <a name="arxiv" />
 # Arxiv Link
 
@@ -118,4 +157,10 @@ To simplify some set theory related notation, we write:
 
 \let\oldemptyset\emptyset
 \let\varemptyset\varnothing
+```
+<a name="symbols-physics" />  
+## Physics Related
+There are some idiosyncratic notations used in physics, which I keep abstracted as macros for my own sanity.
+```latex
+\def\normOrd#1{\mathop{:}\nolimits\!#1\!\mathop{:}\nolimits}
 ```
