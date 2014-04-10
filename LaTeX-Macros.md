@@ -3,6 +3,7 @@
 **Contents**
 
 * [Author Information](#author-info)
+* [Section Font](#section-font)
 * [Chunk](#chunk)
 * [ArXiv Link](#arxiv)
 * [Dangerous Bend](#dbend)
@@ -31,6 +32,18 @@ Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{
 \fi
 \makeatother
 ```
+
+<a name="section-font" />
+# Section Font
+I always like using bold sans serif for my sections (it's what Knuth uses in *The Art of Computer Programming*).
+
+```latex
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries\sffamily}
+\titleformat*{\subsection}{\large\bfseries\sffamily}
+\titleformat*{\subsubsection}{\bfseries\sffamily}
+```
+
 <a name="chunk" />
 # Chunking
 
