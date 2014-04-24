@@ -6,3 +6,91 @@
 
 # Algorithms
 [Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
+
+Teddy Roosevelt had over 8000 books at Sagamore hill (everything he
+owned there was [indexed](http://www.theodorerooseveltcenter.org/~/media/Files/Articles/ReadingWriting/1919%20Inventory%20-%20Books%20only.ashx)).
+It might make a nice reading list.
+
+## Pigskin Library
+
+Here's the contents of Roosevelt's "Pigskin Library". I had trouble
+finding the exact list, so I'm making note for my future reading.
+
+- Bible.
+- Apocrypha.
+- George Borrow: 
+  - [*Bible in Spain*](http://www.gutenberg.org/ebooks/415). 
+  - [*Zingali*](http://www.gutenberg.org/ebooks/565).
+  - [*Lavengro*](http://www.gutenberg.org/ebooks/452).
+  - [*Wild Wales*](http://www.gutenberg.org/ebooks/648).
+  - [*The Romany Rye*](http://www.gutenberg.org/ebooks/422).
+- [Shakespeare](http://www.gutenberg.org/ebooks/author/65): [Comedies. Histories and Poems. Tragedies.]
+- Edmund Spenser: [*Faerie Queene*](http://www.gutenberg.org/ebooks/15272).
+- [Christopher Marlowe](http://www.gutenberg.org/ebooks/author/410).
+- Alfred T. Mahan [*Sea Power*](http://www.gutenberg.org/ebooks/13529).
+- Thomas Babbington Macaulay: 
+  - [*History of England*](http://www.gutenberg.org/ebooks/25902). Take
+    with a pillar of salt, Babbington was called one of the greatest
+    systematic falsifier of facts mankind has ever known.
+  - Essays.
+  - Poems.
+- Homer: *Iliad* and *Odyssey*.
+- [*Chanson de Roland*](http://www.gutenberg.org/ebooks/391).
+- [*Nibelungenlied*](http://www.gutenberg.org/ebooks/1151).
+- Thomas Carlyle:
+  - [*Frederick the Great*](http://www.gutenberg.org/ebooks/25808).
+- Shelley: Poems.
+- Francis Bacon: Essays.
+- James Russell Lowell: 
+  - Literary Essays. [Latest Literary Essays.] 
+  - [Biglow Papers](http://www.gutenberg.org/ebooks/22680).
+- Emerson: [Poems](http://www.gutenberg.org/ebooks/12843).
+- [Longfellow](http://www.gutenberg.org/ebooks/author/16).
+- [Tennyson](http://www.gutenberg.org/ebooks/author/2987).
+- Poe:
+  - Tales.
+  - Poems.
+- [Keats](http://www.gutenberg.org/ebooks/author/935).
+- Milton: [*Paradise Lost*](http://www.gutenberg.org/ebooks/20) (Books I and II)
+- Dante: Inferno (Carlyle's translation)
+- Oliver Wendell Holmes, Sr.: 
+  - [*Autocrat of the Breakfast Table*](http://www.gutenberg.org/ebooks/751) 
+  - [*Over the Teacups*](http://www.gutenberg.org/ebooks/2689).
+- Bret Harte: 
+  - Poems.
+  - [*Tales of the Argonauts*](http://www.gutenberg.org/ebooks/2886).
+  - [*Luck of Roaring Camp*](http://www.gutenberg.org/ebooks/6373).
+- Robert Browning: [Selections](http://www.gutenberg.org/ebooks/28041).
+- Samuel McChord Crothers:
+  - [Gentle Reader](http://www.gutenberg.org/ebooks/38873).
+  - Pardoner's Wallet.
+- Mark Twain:
+  - [Huckleberry Finn](http://www.gutenberg.org/ebooks/76).
+  - [Tom Sawyer](http://www.gutenberg.org/ebooks/74).
+- John Bunyan [*Pilgrim's Progress*](http://www.gutenberg.org/ebooks/131).
+- Euripides (Murray's translation):
+  - [*Hippolytus*](http://www.gutenberg.org/ebooks/8418).
+  - [*Bacchae*](http://www.gutenberg.org/ebooks/35173).
+- [The Federalist Papers](http://www.gutenberg.org/ebooks/1404).
+- Gregorovius: *History of Rome during the Middle Ages*.
+- Sir Walter Scott: 
+  - [Legend of Montrose](http://www.gutenberg.org/ebooks/1461).
+  - [Guy Mannering](http://www.gutenberg.org/ebooks/5999).
+  - [Waverley](http://www.gutenberg.org/ebooks/5998).
+  - [Rob Roy](http://www.gutenberg.org/ebooks/7025).
+  - Antiquary.
+- James Fenimore Cooper:
+  - [The Pilot](http://www.gutenberg.org/ebooks/7974).
+  - [Two Admirals](http://www.gutenberg.org/ebooks/20475).
+- Froissart's *Chronicles*.
+- Thomas Percy: *The Reliques of Ancient English Poetry*.
+- Thackeray:
+  - [Vanity Fair](http://www.gutenberg.org/ebooks/599).
+  - [History of Pendennis](http://www.gutenberg.org/ebooks/7265).
+- Dickens:
+  - [Our Mutual Friend](http://www.gutenberg.org/ebooks/883).
+  - [Pickwick](http://www.gutenberg.org/ebooks/580).
+- Goethe: *Faust*.
+- Cervantes: [*Don Quixote*](http://www.gutenberg.org/ebooks/996) (Ormsby's translation)
+- [Molière](http://www.gutenberg.org/ebooks/author/791).
+- Pascal et al.: [*Pensées*](http://www.gutenberg.org/ebooks/18269).
