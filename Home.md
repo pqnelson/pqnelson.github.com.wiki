@@ -82,4 +82,5 @@ This isn't original, I took from somewhere...but I forgot where...
 # References
 
 - [The C++ Annotations](http://www.icce.rug.nl/documents/cplusplus/)
+- Leo Howell's [Building LISP](http://www.lwh.jp/lisp/index.html)
 - [A Lisp Interpreter in 90 lines of C++](http://howtowriteaprogram.blogspot.com/2010/11/lisp-interpreter-in-90-lines-of-c.html)
