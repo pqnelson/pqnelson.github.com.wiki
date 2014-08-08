@@ -1,11 +1,22 @@
 # Mathematics
-[Kan Extension Seminar](http://www.math.harvard.edu/~eriehl/kan/) reading group about category theory papers.
+
+- [Kan Extension Seminar](http://www.math.harvard.edu/~eriehl/kan/) reading group about category theory papers.
 
 # Logic
-[QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
 
-# Algorithms
-[Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
+- [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
+
+# Programming
+## Algorithms
+
+- [Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
+- [The Thinking Alien](http://blog.zakhour.me/) discusses "anything between computer science, programming, mathematics and quantum computing."
+
+## Haskell
+
+- [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
+
+# Literature 
 
 Teddy Roosevelt had over 8000 books at Sagamore hill (everything he
 owned there was [indexed](http://www.theodorerooseveltcenter.org/~/media/Files/Articles/ReadingWriting/1919%20Inventory%20-%20Books%20only.ashx)).
