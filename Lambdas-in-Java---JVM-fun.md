@@ -16,3 +16,7 @@
 
 # Virtual Machines
 - [Terence Parr - "How to Build a Virtual Machine"](http://youtu.be/OjaAToVkoTw)
+
+### Toy VMs
+- [TinyVM](https://github.com/jakogut/tinyvm)
+- [CarpVM](https://github.com/tekknolagi/carp)
