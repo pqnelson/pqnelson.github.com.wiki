@@ -16,6 +16,12 @@
 
 - [Code & Co.](http://jozefg.bitbucket.org/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.org/posts/2014-02-10-types-kinds-and-sorts.html))
 - [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
+- [Learning Haskell](http://www.haskell.org/haskellwiki/Learning_Haskell), a great annotated bibliography of tutorials on Haskell
+
+### Ebooks on Haskell
+
+- [Real World Haskell](http://book.realworldhaskell.org/read/index.html)
+- [Learn You a Haskell](http://learnyouahaskell.com/chapters)
 
 # Literature 
 
