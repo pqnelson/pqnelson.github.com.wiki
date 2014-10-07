@@ -210,17 +210,21 @@ function sgn(x) {
 }
 
 function bisection(fn, a, b, tol) {
-    if (sgn(fn(a)) === sgn(fn(b))) return undefined;
+    var sgnA = sgn(fn(a)),
+        sgnB = sgn(fn(b));
+    if (sgnA === sgnB) return undefined;
 
     var tolerance = (!tol ? sqrtEpsilon : tol);     
-    var midpoint;
-    var n;
+    var midpoint, n, width, y;
     
+    width = (b - a);
     for(n = 0; n < DoubleConsts.SIGNIFICAND_WIDTH; n++) {
         midpoint = (a + b)*0.5;
-        if(fn(midpoint)===0.0 || (b - a)*0.5 < tolerance)
+        width *= 0.5;
+        y = fn(midpoint);
+        if(y===0.0 || width < tolerance)
             return midpoint;
-        else if (sgn(fn(a))===sgn(fn(midpoint)))
+        else if (sgnA===sgn(y))
             a = midpoint;
         else
             b = midpoint;
