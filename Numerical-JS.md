@@ -6,6 +6,7 @@
 - [Root Finding Algorithms](#root-finding-algorithms)
    - [Bisection Method](#bisection-method)
    - [Newton's Method](#newton-root-finding-method)
+   - [Secant Method](#secant-method)
 - [Appendix: Miscellaneous Utility Functions](#appendix-misc-util-fns)
 
 # Introduction
@@ -262,6 +263,44 @@ But the problem is: this method may not even converge. For example:
 3. The function `x*x*x - 2*x + 2` has Newton's method enter a cycle and never settle down.
 
 And so on. It'd be nice if we could have a method converge faster than linear ("one bit at a time"), but avoid the problems of Newton's method.
+
+<a name="secant-method" />
+## Secant Method
+
+There's one way to avoid computing the derivative analytically before finding the root, and that's to compute it *numerically*. Recall the Taylor expansion for a function `f(x+h) = f(x) + h*f'(x) + O(h**2)`, we can approximate the derivative as `(f(x+h)-f(x))/h`. Let `h = x[n+1]-x[n]`, and we're in business!
+
+This is the so-called "secant method". We can write its code down immediately:
+
+```javascript
+var secantMethod = function secantMethod(fn, a, b) {
+    var tmp, x, xPrime, y, yPrime;
+    x = a;
+    if (b)
+        xPrime = b;
+    else
+        xPrime = a + sqrtEpsilon;
+    y = fn(x);
+    yPrime = fn(xPrime);
+    for(var n = 0; n < 13; n++) {
+        if (floatEquals(y, 0.0))
+            return x;
+        // avoid roundoff errors with this approach
+        tmp = (x*yPrime - xPrime*y)/(yPrime - y);
+        y = yPrime;
+        x = xPrime;
+        xPrime = tmp;
+        yPrime = fn(xPrime);
+    }
+    return xPrime;
+}
+```
+
+Observe that this is just Newton's method, if we used the finite difference approximation to the derivative instead of the honest derivative.
+
+One subtlety worth noting is that we end up with a rational expression, which I have expanded out in `tmp = (...);`. The reason is we avoid problems with really small numbers this way (e.g., when dealing with `sin(x)` at `x=1`, we get the right answer with this approach, but not the naive way).
+
+The order of convergence is `phi = (1+sqrt(5))/2` (approximately 1.6), which is better than bisection but worse than Newton.
+
 
 <a name="appendix-misc-util-fns" />
 # Appendix: Miscellaneous Utility Functions
