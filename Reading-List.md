@@ -18,6 +18,10 @@
 - [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
 - [Learning Haskell](http://www.haskell.org/haskellwiki/Learning_Haskell), a great annotated bibliography of tutorials on Haskell
 
+### Articles
+
+- [How Lazy Evaluation Works in Haskell](https://hackhands.com/lazy-evaluation-works-haskell/)
+
 ### Ebooks on Haskell
 
 - [Real World Haskell](http://book.realworldhaskell.org/read/index.html)
