@@ -49,6 +49,12 @@
 - My assorted [collection of links](https://github.com/pqnelson/pqnelson.github.com/wiki/Lambdas-in-Java---JVM-fun) on the JVM's Lambda implementation
 - [Brian Goetz - "Lambdas in Java: A peek under the hood" ](http://youtu.be/MLksirK9nnE), a talk at GOTO Aarhus 2013.
 
+### Garbage Collection
+- [Java Memory Management Pragmatics](http://shipilev.net/blog/2014/jmm-pragmatics/)
+- [Java Garbage Collection Distilled](http://mechanical-sympathy.blogspot.no/2013/07/java-garbage-collection-distilled.html)
+- [Understanding Java Garbage Collection](http://www.cubrid.org/blog/dev-platform/understanding-java-garbage-collection/)
+- [Tuning JVM GC for a Big, Mathy, STMful Clojure App](http://nyeggen.com/blog/2012/04/16/tuning-jvm-gc-for-a-big/)
+
 ### Formalization of the Java Virtual Machine
 - J Strother Moore's [Formal Model of the JVM](https://www.cs.utexas.edu/users/moore/classes/cs378-jvm/index.html) Course CS378 at the University of Texas at Austin
 - Hanbing Liu, "Formal Specification and Verification of a JVM and its Bytecode Verifier" Doctoral Thesis (2006) [Eprint](http://www.lib.utexas.edu/etd/d/2006/liuh22941/liuh22941.pdf), 332 pages, pdf.
