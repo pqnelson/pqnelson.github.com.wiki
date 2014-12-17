@@ -5,6 +5,7 @@
 - [Programming](#programming)
   - [Algorithms](#algorithms)
   - [Haskell](#haskell)
+  - [Java Virtual Machine](#jvm)
 - [Hardware](#hardware)
 - [Literature](#literature)
 
@@ -41,6 +42,18 @@
 
 - [Real World Haskell](http://book.realworldhaskell.org/read/index.html)
 - [Learn You a Haskell](http://learnyouahaskell.com/chapters)
+
+<a name="jvm" />
+## Java Virtual Machine
+- [Java Virtual Machine: the Essential Guide](https://anturis.com/blog/java-virtual-machine-the-essential-guide/)
+- My assorted [collection of links](https://github.com/pqnelson/pqnelson.github.com/wiki/Lambdas-in-Java---JVM-fun) on the JVM's Lambda implementation
+- [Brian Goetz - "Lambdas in Java: A peek under the hood" ](http://youtu.be/MLksirK9nnE), a talk at GOTO Aarhus 2013.
+
+### Formalization of the Java Virtual Machine
+- J Strother Moore's [Formal Model of the JVM](https://www.cs.utexas.edu/users/moore/classes/cs378-jvm/index.html) Course CS378 at the University of Texas at Austin
+- Hanbing Liu, "Formal Specification and Verification of a JVM and its Bytecode Verifier" Doctoral Thesis (2006) [Eprint](http://www.lib.utexas.edu/etd/d/2006/liuh22941/liuh22941.pdf), 332 pages, pdf.
+- J. Strother Moore and George Porter, "An Executable Formal Java Virtual Machine Thread Model". In *Java Virtual Machine Research and Technology Symposium (JVM '01)*, USENIX, April, 2001. [Eprint](http://www.cs.utexas.edu/users/moore/publications/m4/model.ps.gz)
+- J. Strother Moore, Robert Krug, Hanbing Liu, George Porter, "Formal Models of Java at the JVM Level: A Survey from the ACL2 Perspective". In *Workshop on Formal Techniques for Java Programs*, 2001. [Eprint](http://cseweb.ucsd.edu/~gmporter/papers/formaljvm-ecoop01.pdf), 10 pages.
 
 <a name="hardware" />
 # Hardware
