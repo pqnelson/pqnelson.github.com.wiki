@@ -1,17 +1,32 @@
+**Contents**
+
+- [Mathematics](#math)
+- [Logic](#logic)
+- [Programming](#programming)
+  - [Algorithms](#algorithms)
+  - [Haskell](#haskell)
+- [Hardware](#hardware)
+- [Literature](#literature)
+
+<a name="math" />
 # Mathematics
 
 - [Kan Extension Seminar](http://www.math.harvard.edu/~eriehl/kan/) reading group about category theory papers.
 
+<a name="logic" />
 # Logic
 
 - [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
 
+<a name="programming" />
 # Programming
+<a name="algorithms" />
 ## Algorithms
 
 - [Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
 - [The Thinking Alien](http://blog.zakhour.me/) discusses "anything between computer science, programming, mathematics and quantum computing."
 
+<a name="haskell" />
 ## Haskell
 
 - [Code & Co.](http://jozefg.bitbucket.org/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.org/posts/2014-02-10-types-kinds-and-sorts.html))
@@ -27,6 +42,12 @@
 - [Real World Haskell](http://book.realworldhaskell.org/read/index.html)
 - [Learn You a Haskell](http://learnyouahaskell.com/chapters)
 
+<a name="hardware" />
+# Hardware
+
+- [Trinity Project](http://hackaday.io/project/3628-trinity) apparently trying to build a ternary LISP machine
+
+<a name="literature" />
 # Literature 
 
 Teddy Roosevelt had over 8000 books at Sagamore hill (everything he
