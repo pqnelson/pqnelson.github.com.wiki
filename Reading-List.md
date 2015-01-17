@@ -19,6 +19,12 @@
 
 - [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
 
+## Automated Theorem Proving
+
+Despite its name, it's really "Treat math like a programming language, and if the 'program' 'compiles' then the proofs are true." But the field sounds like "ZOMG! Skynet!"
+
+- Wiedijk's preprint on the [Mathematical Vernacular](http://www.cs.ru.nl/~freek/notes/mv.pdf) [pdf]
+
 <a name="programming" />
 # Programming
 <a name="algorithms" />
@@ -37,6 +43,10 @@
 ### Articles
 
 - [How Lazy Evaluation Works in Haskell](https://hackhands.com/lazy-evaluation-works-haskell/)
+
+### Dependent Types in Haskell
+
+- [Dependently typed programming and theorem proving in Haskell](https://jeltsch.wordpress.com/2012/04/30/dependently-typed-programming-and-theorem-proving-in-haskell/)
 
 ### Ebooks on Haskell
 
