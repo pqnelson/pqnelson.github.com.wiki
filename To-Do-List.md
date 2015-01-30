@@ -4,10 +4,6 @@ This is my running to do list...
 
 ## Automated Theorem Proving
 
-### Fix Typos
-
-Turns out the link to the thesis on my [post](http://pqnelson.github.io/2015/01/15/automated-thm.html) is broken. Fix it.
-
 ### Negation Normal Form
 
 [Negation Normal Form](http://en.wikipedia.org/wiki/Negation_normal_form) can be checked quickly.
