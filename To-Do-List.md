@@ -44,3 +44,16 @@ isClauseCNF fm = case fm of
 
 --- etc
 ```
+
+This is nifty because any proposition of the form `And p (And q (And ... (And r s)))` is a tautology if and only if `p`, `q`, ..., `r`, and `s` are all tautologies (and in CNF, that means for each atom in `p`, its negation **must** be in `p`). This can be checked quickly (linearthmically?).
+
+The problem, as we must have a conservation of misery, is to convert any proposition to CNF takes exponential time.
+
+- Jon Freeman [On Conjunctive Normal Form Satisfiability](http://repository.upenn.edu/cgi/viewcontent.cgi?article=1354&context=cis_reports)
+- Rainer Schuler, "An algorithm for the satisfiability problem of formulas in conjunctive normal form" [paywalled](http://www.sciencedirect.com/science/article/pii/S0196677404000768)
+
+### Davis-Putnam Algorithm
+
+Write up an outline of this method...
+
+- Davis, Martin; Putnam, Hilary (1960). "A Computing Procedure for Quantification Theory". *Journal of the ACM* **7** (3): 201–215.
