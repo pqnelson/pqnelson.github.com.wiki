@@ -35,8 +35,12 @@ isLiteral fm = case fm of
 
 isClauseCNF :: Formula -> Bool
 isClauseCNF fm = case fm of
-  Or p q -> ((isLiteral p) || (isClauseCNF p)) && ((isLiteral q) || (isClauseCNF q))
-  _      -> False
+  F            -> True
+  T            -> True
+  Atom x       -> True
+  Not (Atom x) -> True
+  Or p q       -> (isClauseCNF p) && (isClauseCNF q)
+  _            -> False
 
 --- etc
 ```
