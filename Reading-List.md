@@ -2,6 +2,7 @@
 
 - [Mathematics](#math)
 - [Logic](#logic)
+  - [Automated Theorem Proving](#automated-thm-proving)
 - [Programming](#programming)
   - [Algorithms](#algorithms)
   - [Haskell](#haskell)
@@ -19,11 +20,16 @@
 
 - [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
 
+<a name="automated-thm-proving" />
 ## Automated Theorem Proving
 
 Despite its name, it's really "Treat math like a programming language, and if the 'program' 'compiles' then the proofs are true." But the field sounds like "ZOMG! Skynet!"
 
 - Wiedijk's preprint on the [Mathematical Vernacular](http://www.cs.ru.nl/~freek/notes/mv.pdf) [pdf]
+- Carnegie Mellon's Course "15-815 Automated Theorem Provers" [Lecture Notes](http://www.cs.cmu.edu/~fp/courses/atp/handouts.html)
+- [Introduction to Automated Theorem Proving with Logtk](http://cedeela.fr/introduction-to-automated-theorem-proving-with-logtk.html)
+- Jean Gallier's book [Logic for Computer Science: Foundations of Automatic Theorem Proving](http://www.cis.upenn.edu/~jean/gbooks/logic.html)
+- [Metatheorem Blog](http://blog.metatheorem.org/)
 
 <a name="programming" />
 # Programming
@@ -39,10 +45,12 @@ Despite its name, it's really "Treat math like a programming language, and if th
 - [Code & Co.](http://jozefg.bitbucket.org/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.org/posts/2014-02-10-types-kinds-and-sorts.html))
 - [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
 - [Learning Haskell](http://www.haskell.org/haskellwiki/Learning_Haskell), a great annotated bibliography of tutorials on Haskell
+- Stephen Diehl's [Blog](http://www.stephendiehl.com/) has nifty stuff
 
 ### Articles
 
 - [How Lazy Evaluation Works in Haskell](https://hackhands.com/lazy-evaluation-works-haskell/)
+- [An `Eq` instance for non de Bruijn terms](http://blog.ezyang.com/2015/01/an-eq-instance-for-non-de-bruijn-terms/)
 
 ### Dependent Types in Haskell
 
