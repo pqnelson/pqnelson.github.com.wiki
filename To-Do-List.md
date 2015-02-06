@@ -4,6 +4,8 @@ This is my running to do list...
 
 ## Automated Theorem Proving
 
+Perhaps it is good to consult Lawrence Paulson's [Lecture notes on Logic and Proof](http://www.cl.cam.ac.uk/teaching/1415/LogicProof/logic-notes.pdf), because he wrote a fairly nifty and concise introduction to normal forms.
+
 ### Negation Normal Form
 
 [Negation Normal Form](http://en.wikipedia.org/wiki/Negation_normal_form) can be checked quickly.
