@@ -33,11 +33,15 @@ Despite its name, it's really "Treat math like a programming language, and if th
 
 <a name="programming" />
 # Programming
+
+- [Bartosz Milewski's Blog](http://bartoszmilewski.com/)
+
 <a name="algorithms" />
 ## Algorithms
 
 - [Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
 - [The Thinking Alien](http://blog.zakhour.me/) discusses "anything between computer science, programming, mathematics and quantum computing."
+- [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
 
 <a name="haskell" />
 ## Haskell
@@ -46,6 +50,9 @@ Despite its name, it's really "Treat math like a programming language, and if th
 - [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
 - [Learning Haskell](http://www.haskell.org/haskellwiki/Learning_Haskell), a great annotated bibliography of tutorials on Haskell
 - Stephen Diehl's [Blog](http://www.stephendiehl.com/) has nifty stuff
+- [Semantic Domain](http://semantic-domain.blogspot.com/)
+- [Comonad.Reader](http://comonad.com/reader/)
+- [Haskell for All](http://www.haskellforall.com/)
 
 ### Articles
 
