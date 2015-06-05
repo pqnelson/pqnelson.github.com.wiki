@@ -39,8 +39,6 @@ Despite its name, it's really "Treat math like a programming language, and if th
 <a name="algorithms" />
 ## Algorithms
 
-- [Algorithms and Me](http://algorithmsandme.blogspot.in/) reviews many algorithms
-- [The Thinking Alien](http://blog.zakhour.me/) discusses "anything between computer science, programming, mathematics and quantum computing."
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
 
 <a name="haskell" />
