@@ -41,6 +41,10 @@ Despite its name, it's really "Treat math like a programming language, and if th
 
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
 
+## Clojure
+
+- [Clojure STM - What? Why? How?](http://sw1nn.com/blog/2012/04/11/clojure-stm-what-why-how/)
+
 <a name="haskell" />
 ## Haskell
 
