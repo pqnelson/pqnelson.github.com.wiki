@@ -5,6 +5,7 @@
   - [Automated Theorem Proving](#automated-thm-proving)
 - [Programming](#programming)
   - [Algorithms](#algorithms)
+  - [Clojure](#clojure)
   - [Haskell](#haskell)
   - [Java Virtual Machine](#jvm)
 - [Hardware](#hardware)
@@ -41,9 +42,13 @@ Despite its name, it's really "Treat math like a programming language, and if th
 
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
 
+<a name="clojure" />
 ## Clojure
 
 - [Clojure STM - What? Why? How?](http://sw1nn.com/blog/2012/04/11/clojure-stm-what-why-how/)
+- [The Life of a Clojure Expression](http://www.duelinmarkers.com/2016/01/24/the-life-of-a-clojure-expression.html)
+
+Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of making a lisp.
 
 <a name="haskell" />
 ## Haskell
