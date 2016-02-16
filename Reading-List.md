@@ -47,6 +47,7 @@ Despite its name, it's really "Treat math like a programming language, and if th
 
 - [Clojure STM - What? Why? How?](http://sw1nn.com/blog/2012/04/11/clojure-stm-what-why-how/)
 - [The Life of a Clojure Expression](http://www.duelinmarkers.com/2016/01/24/the-life-of-a-clojure-expression.html)
+- [Clojure Compilation: Parenthetical Prose to Bewildering Bytecode](http://blog.ndk.io/clojure-compilation.html)
 
 Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of making a lisp.
 
