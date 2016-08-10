@@ -1,1 +1,0 @@
-Update 12:56PM (PST) 1 December 2013: I have since forked this into its own [repository](https://github.com/pqnelson/calculator), the interested reader may peruse the source code there.
