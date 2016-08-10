@@ -168,3 +168,36 @@ end;
 - The `<Attribute-Pattern>` is here "`i is even`" --- `is` is a keyword, `even` is the attribute we are defining.
 - The `<Definiens>` is "`ex j being Integer st i = 2*j`"
 
+## 3.3. Functor Definitions
+
+Functions must define the types of their arguments andthe type of their result. Several `<Functor-Properties>` (like `commutativity`) can be associated with them. The [syntax](http://wiki.mizar.org/twiki/pub/Mizar/MizarSyntax/syntax.xml#Functor-Definition) is:
+
+```ebnf
+<Functor-Definition> =
+ "func" <Functor-Pattern> [ <Specification> ] [ ( "means" | "equals" ) <Definiens> ] ";"
+ <Correctness-Conditions> { <Functor-Property> } .
+
+<Specification> = "->" <Type-Expression>
+```
+
+The example given:
+
+```
+definition let x be real number;
+  func -x -> real number means :Def1: x + it = 0;
+  existence by AXIOMS:19;
+  uniqueness by Th10;
+```
+
+Lets analyze this definition.
+
+- The `<Loci-Declaration>` declares a variable `x` for the type `number` with the adjective `real`
+  - The type `number` is now just a convenient synonym for the larget type `set`, and `real` is also defined in the same Mizar article `arytm`.
+- The `<Functor-Pattern>` is `-x` here
+- The `<Specification>` is `-> real number`, which tells us the result type of the function (a real number).
+- The `<Definiens>` here is `:Def1: x + it = 0`.
+- The `<Correctness-Condition>`, we have 2 of them which the system always checks:
+  - "`existence`" states there exists an object (of the desired type `real number`) conforming to the `<Definiens>`
+  - "`uniqueness`" says it is unique (proven, in fact, by a previous theorem, `Th10`)
+
+The definition creates one new pattern, and one new constructor. 
