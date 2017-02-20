@@ -6,6 +6,7 @@
 - [Programming](#programming)
   - [Algorithms](#algorithms)
   - [Clojure](#clojure)
+  - [D](#d-lang)
   - [Haskell](#haskell)
   - [Java Virtual Machine](#jvm)
 - [Hardware](#hardware)
@@ -50,6 +51,11 @@ Despite its name, it's really "Treat math like a programming language, and if th
 - [Clojure Compilation: Parenthetical Prose to Bewildering Bytecode](http://blog.ndk.io/clojure-compilation.html)
 
 Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of making a lisp.
+
+<a name="d-lang" />
+## D
+
+- [BIOS Boot to D](https://theartofmachinery.com/2017/01/24/boot_to_d.html), which contains a fascinating discussion of BIOS and assembly (refers to [The Art of Assembly Language](https://courses.engr.illinois.edu/ece390/books/artofasm/artofasm.html) for details on the latter)
 
 <a name="haskell" />
 ## Haskell
