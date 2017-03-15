@@ -13,16 +13,19 @@
 - [Literature](#literature)
 
 <a name="math" />
+
 # Mathematics
 
 - [Kan Extension Seminar](http://www.math.harvard.edu/~eriehl/kan/) reading group about category theory papers.
 
 <a name="logic" />
+
 # Logic
 
 - [QA9](http://queuea9.wordpress.com/) is a fascinating "computational logic" blog.
 
 <a name="automated-thm-proving" />
+
 ## Automated Theorem Proving
 
 Despite its name, it's really "Treat math like a programming language, and if the 'program' 'compiles' then the proofs are true." But the field sounds like "ZOMG! Skynet!"
@@ -34,16 +37,19 @@ Despite its name, it's really "Treat math like a programming language, and if th
 - [Metatheorem Blog](http://blog.metatheorem.org/)
 
 <a name="programming" />
+
 # Programming
 
 - [Bartosz Milewski's Blog](http://bartoszmilewski.com/)
 
 <a name="algorithms" />
+
 ## Algorithms
 
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
 
 <a name="clojure" />
+
 ## Clojure
 
 - [Clojure STM - What? Why? How?](http://sw1nn.com/blog/2012/04/11/clojure-stm-what-why-how/)
@@ -53,11 +59,13 @@ Despite its name, it's really "Treat math like a programming language, and if th
 Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of making a lisp.
 
 <a name="d-lang" />
+
 ## D
 
 - [BIOS Boot to D](https://theartofmachinery.com/2017/01/24/boot_to_d.html), which contains a fascinating discussion of BIOS and assembly (refers to [The Art of Assembly Language](https://courses.engr.illinois.edu/ece390/books/artofasm/artofasm.html) for details on the latter)
 
 <a name="haskell" />
+
 ## Haskell
 
 - [Code & Co.](http://jozefg.bitbucket.org/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.org/posts/2014-02-10-types-kinds-and-sorts.html))
@@ -83,29 +91,35 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - [Learn You a Haskell](http://learnyouahaskell.com/chapters)
 
 <a name="jvm" />
+
 ## Java Virtual Machine
+
 - [Java Virtual Machine: the Essential Guide](https://anturis.com/blog/java-virtual-machine-the-essential-guide/)
 - My assorted [collection of links](https://github.com/pqnelson/pqnelson.github.com/wiki/Lambdas-in-Java---JVM-fun) on the JVM's Lambda implementation
 - [Brian Goetz - "Lambdas in Java: A peek under the hood" ](http://youtu.be/MLksirK9nnE), a talk at GOTO Aarhus 2013.
 
 ### Garbage Collection
+
 - [Java Memory Management Pragmatics](http://shipilev.net/blog/2014/jmm-pragmatics/)
 - [Java Garbage Collection Distilled](http://mechanical-sympathy.blogspot.no/2013/07/java-garbage-collection-distilled.html)
 - [Understanding Java Garbage Collection](http://www.cubrid.org/blog/dev-platform/understanding-java-garbage-collection/)
 - [Tuning JVM GC for a Big, Mathy, STMful Clojure App](http://nyeggen.com/blog/2012/04/16/tuning-jvm-gc-for-a-big/)
 
 ### Formalization of the Java Virtual Machine
+
 - J Strother Moore's [Formal Model of the JVM](https://www.cs.utexas.edu/users/moore/classes/cs378-jvm/index.html) Course CS378 at the University of Texas at Austin
 - Hanbing Liu, "Formal Specification and Verification of a JVM and its Bytecode Verifier" Doctoral Thesis (2006) [Eprint](http://www.lib.utexas.edu/etd/d/2006/liuh22941/liuh22941.pdf), 332 pages, pdf.
 - J. Strother Moore and George Porter, "An Executable Formal Java Virtual Machine Thread Model". In *Java Virtual Machine Research and Technology Symposium (JVM '01)*, USENIX, April, 2001. [Eprint](http://www.cs.utexas.edu/users/moore/publications/m4/model.ps.gz)
 - J. Strother Moore, Robert Krug, Hanbing Liu, George Porter, "Formal Models of Java at the JVM Level: A Survey from the ACL2 Perspective". In *Workshop on Formal Techniques for Java Programs*, 2001. [Eprint](http://cseweb.ucsd.edu/~gmporter/papers/formaljvm-ecoop01.pdf), 10 pages.
 
 <a name="hardware" />
+
 # Hardware
 
 - [Trinity Project](http://hackaday.io/project/3628-trinity) apparently trying to build a ternary LISP machine
 
 <a name="literature" />
+
 # Literature 
 
 Teddy Roosevelt had over 8000 books at Sagamore hill (everything he
