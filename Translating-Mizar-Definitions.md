@@ -34,6 +34,10 @@ Types of other terms are computed according to `<Functor-Definitions>`.
 
 Types can have arguments (i.e., be parametrized) in Mizar, e.g., `Element of X` or `Function of NAT, REAL` are legal types with one or two aguments, respectively.
 
+**References**
+
+- F. Wiedijk, "Mizar's Soft Type System." In: K. Schneider & J. Brandt (eds.), _Theorem Proving in Higher Order Logics 2007_, LNCS **4732**, 383-399, 2007 [pdf](http://www.cs.ru.nl/F.Wiedijk/mizar/miztype.pdf). Discusses how Mizar handles types atop set theory.
+
 ### Type Translation
 
 Type translation is the largest part of the first order translation. There are two basic approaches to type translation:
