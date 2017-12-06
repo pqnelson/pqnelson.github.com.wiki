@@ -9,12 +9,12 @@ The [Mizar Syntax](http://wiki.mizar.org/twiki/bin/view/Mizar/MizarSyntax) might
 The main parts of a Mizar article are:
 
 0. Definitions
-  - `<Definitional-Items>`
-  - `<Function>`
-  - `<Predicate>`
-  - `<Mode>`
-  - `<Structure>`
-  - `<Attribute-Definition>`
+   - `<Definitional-Items>`
+   - `<Function>`
+   - `<Predicate>`
+   - `<Mode>`
+   - `<Structure>`
+   - `<Attribute-Definition>`
 1. `<Theorems>`
 2. `<Schemes>`
 
@@ -72,7 +72,7 @@ The basic approach to translation was the following:
 The [syntactic structure](http://wiki.mizar.org/twiki/pub/Mizar/MizarSyntax/syntax.xml#Mode-Definition) of `<Mode-Definition>` is:
 
 ```ebnf
-<Mode-Definition> =	use
+<Mode-Definition> =
 	"mode" <Mode-Pattern> ( [ <Specification> ] [ "means" <Definiens> ] ";"
 <Correctness-Conditions> | "is" <Type-Expression> ";" ) { <Mode-Property> } .
 ```
@@ -98,6 +98,8 @@ end;
 - `<Correctness-Conditions>` in our example is given by the `existence` and `consistency` conditions.
   - The `existence` condition states the extension of the defined type is non-empty
   - The `consistency` condition states the disjunction of all the cases into which the definition was split, is true.
+
+(Note, `Element of` transforms a given set into a "soft type".)
 
 Types in Mizar may be translated as predicates. So `n`-ary types become `n+1`-ary predicates. So, the Mizar type qualification `X is Element of Y` will be translated as `m1_subset_1(X,Y)`.
 
