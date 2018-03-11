@@ -50,3 +50,11 @@ int depth(struct Tree *tree) {
 Or something like that. Also see:
 
 - Diehl's [Write you a Haskell, part 10: Custom Datatypes](http://dev.stephendiehl.com/fun/009_datatypes.html)
+
+# Abstract Machines
+
+Apparently, the approach many languages take is to implement an "abstract machine" like an extension of the [SECD](https://en.wikipedia.org/wiki/SECD_machine), and compile down to that. GHC's abstract machine is the STG — spineless Tagless G-Machine.
+
+- [Implementing Lazy Functional Languages on Stock Hardware: The Spineless Tagless G-machine](https://www.microsoft.com/en-us/research/publication/implementing-lazy-functional-languages-on-stock-hardware-the-spineless-tagless-g-machine/)
+- [The Glasgow Haskell Compiler: a technical overview](https://www.microsoft.com/en-us/research/publication/the-glasgow-haskell-compiler-a-technical-overview/)
+- [Understanding STG](https://stackoverflow.com/q/11921683/1296973), Stack Overflow thread
