@@ -55,6 +55,59 @@ Or something like that. Also see:
 
 Apparently, the approach many languages take is to implement an "abstract machine" like an extension of the [SECD](https://en.wikipedia.org/wiki/SECD_machine), and compile down to that. GHC's abstract machine is the STG — spineless Tagless G-Machine.
 
+## Haskell's Virtual Machine: The STG
+
 - [Implementing Lazy Functional Languages on Stock Hardware: The Spineless Tagless G-machine](https://www.microsoft.com/en-us/research/publication/implementing-lazy-functional-languages-on-stock-hardware-the-spineless-tagless-g-machine/)
 - [The Glasgow Haskell Compiler: a technical overview](https://www.microsoft.com/en-us/research/publication/the-glasgow-haskell-compiler-a-technical-overview/)
 - [Understanding STG](https://stackoverflow.com/q/11921683/1296973), Stack Overflow thread
+- [I know kung fu: learning STG by example](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Compiler/GeneratedCode) which states:
+
+> In its bare essentials, the STG machine consists of three parts:
+>
+> 1. The STG registers:
+>    - There are rather a lot of registers here: more than can be practicably stored in actual available processor registers on most architectures.
+>    - To deal with the lack of processor registers, most of the STG registers are actually kept on the stack in a block of memory pointed to by a special STG register called the "base register" (or `BaseReg`). To get or set values of registers which are not kept in processor registers, the STG machine generates an instruction to load or store from an address relative to the `BaseReg`.
+>    -  The most important four registers are the `BaseReg`, the stack pointer (`Sp`), the heap pointer (`Hp`), and the general purpose register `R1` which is used for intermediate values, as well as for returning evaluated values when unwinding the stack. These are the four registers which are assigned actual processor registers when implementing the STG machine on x86. 
+> 2. The STG stack:
+>    -  Stores function arguments and continuations (i.e. the stack frames which are executed when a function returns)
+>    -  Grows downwards in memory
+>    -  The top of the stack is pointed to by the STG register `Sp`, and the maximum available stack pointer is stored in `SpLim`. There is no frame pointer. 
+> 3. The heap:
+>    - Used to store many different sorts of heap object: notably functions, thunks and data constructors
+>    - Grows upwards in memory, towards the stack
+>    - All allocation occurs using a bump-allocator: the heap pointer is simply incremented by the number of bytes desired (subject to to a check that this does not exhaust available memory). The garbage collector is responsible for moving objects out of the area of the heap managed by the bump allocator and into the care of its generational collector.
+>    -  The last address in the bump-allocated part of the heap that has been used is pointed to by the STG register `Hp`, with `HpLim` holding the maximum address available for bump-allocation. 
+
+This actually poses a challenge when using the LLVM as a backend for the GHC (from [blogpost](http://blog.llvm.org/2010/05/glasgow-haskell-compiler-and-llvm.html)):
+
+> GHC defines an abstract machine that implements the execution model for Haskell code. This is called the 'STG Machine' (or Spineless Tagless G-Machine) and its job is to evaluate the final, functional IR used by GHC, STG. The STG machine consists of three main parts, registers, a stack and a heap. For this stack, GHC doesn't use the standard C stack but implements its own. What we are concerned with though is just how the registers are implemented. The easiest method is to just store them all in memory as a structure and indeed GHC supports this method (its refereed to as 'unregistered mode' and is used for easier porting of GHC). However because of how often they are accessed a far more efficient way to implement them is to map them onto real hardware registers, which roughly halves the runtime of a typical Haskell program. So this is what GHC does, although as there are far too many STG machine registers to map onto real registers, it has to still store some of them in memory.
+> 
+> This is a problem for the LLVM backend though as it has no control over the register allocation. We can still create a working backend by only supporting 'unregistered mode' but this isn't very useful due to the poor performance. Also we aren't just focused on performance, compatibility with the other backends is a major concern. We need to support the same register mapping as they use so that Haskell code compiled by LLVM will be able to link with code compiled by the other backends. Lets look quickly at how the other backends achieve this register mapping.
+> 
+> With the native code generator its very straight forward since it has full control over the register allocation. How about the C backend though? Typically this would be a problem for C as well since it offers no control over register allocation. Thankfully GCC offers an extension, 'Global Register Variables', which allows you to assign a global variable to always reside in a specific hardware register. GCC implements this feature basically by removing the register specified from the list of known registers that its register allocator uses.
+> 
+> So the solution for LLVM is a new calling convention but how does this work? Well the calling convention passes arguments in the hardware registers that GHC expects to find the STG machine registers in. So on entry to any function they're in the correct place. Unlike with the NCG or C backend this doesn't exclusively reserve the registers, so in the middle of a function we can't guarantee that the STG machine registers will still be in the hardware registers, they may have been spilled to the stack. This is fine, in fact its an improvement. It allows LLVM to generate the most efficient register allocation, having more registers and flexibility than the other backends, while still maintaining compatibility with them since on any function entry the STG machine registers are guaranteed to be in the correct hardware registers.
+
+# Reading List
+
+Some random links on stuff related to Haskell GHC-implementation-details.
+
+- [The GHC Reading List](https://ghc.haskell.org/trac/ghc/wiki/ReadingList)
+- [Verification of System FC in Coq](https://pdfs.semanticscholar.org/45a1/094a4ad5d7efd3467f150c9437a5887d94a2.pdf), pdf, 9 pages
+- Antal Spector-Zabusky, Joachim Breitner, Christine Rizkallah, Stephanie Weirich
+  "Total Haskell is Reasonable Coq".
+  In _Proceedings of 7th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP'18)_;
+  Eprint [arXiv:1711.09286](https://arxiv.org/abs/1711.09286), 14 pages
+- [The GHC and LLVM](http://blog.llvm.org/2010/05/glasgow-haskell-compiler-and-llvm.html) blogpost
+- David Anthony Terei,
+  [Low Level Virtual Machine for Glasgow Haskell Compiler](http://www.cse.unsw.edu.au/~pls/thesis/davidt-thesis.pdf).
+  Bachelor's thesis, 73 pages.
+
+Apparently there is a `core` component to GHC, which is some flavor of typed lambda calculus ([System FC](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Compiler/FC), a proper superset of system F). See:
+
+- Martin Sulzmann, Manuel Chakravarty, Simon Peyton Jones, Kevin Donnelly, [System F with type equality coercions](https://www.microsoft.com/en-us/research/publication/system-f-with-type-equality-coercions/), especially the appendix which gives the rules for System FC.
+- Tiernan Garsys, Tayler Mandel, Lucas Peña, Noam Zilberstein, [Verification of System FC in Coq](https://www.seas.upenn.edu/~cse400/CSE400_2014_2015/reports/11_report.pdf), 9 pgs.
+- [The Core Language](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Compiler/CoreSynType)
+- [System FC, as implemented in GHC](http://git.haskell.org/ghc.git/blob/refs/heads/master:/docs/core-spec/core-spec.pdf)
+
+A random interesting read to think about is the [LLVM Language Reference](https://llvm.org/docs/LangRef.html).
