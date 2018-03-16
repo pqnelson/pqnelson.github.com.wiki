@@ -111,3 +111,10 @@ Apparently there is a `core` component to GHC, which is some flavor of typed lam
 - [System FC, as implemented in GHC](http://git.haskell.org/ghc.git/blob/refs/heads/master:/docs/core-spec/core-spec.pdf)
 
 A random interesting read to think about is the [LLVM Language Reference](https://llvm.org/docs/LangRef.html).
+
+For some toy models:
+
+- Mark Jones, [The implementation of the Gofer functional programming system](http://web.cecs.pdx.edu/~mpj/pubs/goferimp.html)
+- SL Peyton Jones, DR Lester, [Implementing functional languages: a tutorial](https://www.microsoft.com/en-us/research/publication/implementing-functional-languages-a-tutorial/)
+- Alberto de la Encina, Ricardo Pena, [Formally Deriving an STG Machine](https://www.researchgate.net/profile/Ricardo_Pena5/publication/221336407_Formally_deriving_an_STG_machine/links/58a2e34445851598bac00ee7/Formally-deriving-an-STG-machine.pdf)
+- Rémi Douence and Pascal Fradet, [A Systematic Study of Functional Language Implementations](https://www.cs.purdue.edu/homes/suresh/590s-Fall2002/papers/SystematicFLImpl98.pdf)
