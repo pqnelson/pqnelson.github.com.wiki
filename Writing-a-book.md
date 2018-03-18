@@ -12,12 +12,20 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
      - Syntax
      - Semantics
      - Evaluation
+     - References
+       + Ray Toal's [Notes on Formal Systems](http://cs.lmu.edu/~ray/notes/formalsystems/)
+       + Peter Suber's [Course on Logical Systems](http://legacy.earlham.edu/~peters/courses/logsys/lshome.htm)
    - Logic
      - Propositional Logic
      - First-Order Logic
      - Higher Order Logic
    - Type Theory
      - Pure Lambda Calculus
+     - Simply-Typed Lambda Calculus
+     - Godel's System T 
+       + Benedict Eastaugh, [Developing arithmetic in Gödel's system T](http://extralogical.net/articles/arithmetic-godel-system-t.html)
+       + Gilles Dowek, [Godel's System T as a precursor of modern type theory](http://www.lsv.fr/~dowek/Philo/godel.pdf)
+       + [Godel’s System T Revisited](https://nms.kcl.ac.uk/maribel.fernandez/papers/TCS10.pdf)
      - Lambda Cube
      - Lambda-typed lambda calculus
        - λ2 = System F (needed for 1)
@@ -31,6 +39,7 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
 ](https://cstheory.stackexchange.com/q/36054/12086)
      - Homotopy Type Theory
 1. Implementing a Functional Language (depends on 0, 3)
+   - Implement a checker for lambda calculus (viz. System F)
    - Abstract Machines
      - SECD
      - STG
