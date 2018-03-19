@@ -9,7 +9,9 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
 0. Foundations of Mathematics (Depends on 4)
    - Mathematical Preliminaries
    - Formal Systems
-     - Syntax
+     - Syntax, Grammar
+       - Chomsky Hierarchy
+       - Presentation of syntax (BNF, etc.)
      - Semantics
      - Evaluation
      - References
