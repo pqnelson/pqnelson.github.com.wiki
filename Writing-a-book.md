@@ -27,7 +27,6 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
        + Gilles Dowek, [Godel's System T as a precursor of modern type theory](http://www.lsv.fr/~dowek/Philo/godel.pdf)
        + [Godel’s System T Revisited](https://nms.kcl.ac.uk/maribel.fernandez/papers/TCS10.pdf)
      - Lambda Cube
-     - Lambda-typed lambda calculus
        - λ2 = System F (needed for 1)
          - Pierce, _TAPL_ ch. 23-25
        - λΠ/λP (or whatever it is called elsewhere --- needed for automated theorem proving)
@@ -37,6 +36,9 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
          - Thierry Coquand, Gérard Huet, [Calculus of Constructions](https://hal.inria.fr/inria-00076024/en/)
          - [How do you get the Calculus of Constructions from the other points in the Lambda Cube?
 ](https://cstheory.stackexchange.com/q/36054/12086)
+     - Lambda-typed lambda calculus
+       - ΛΔ (de Bruijn?)
+       - λ<sup>λ</sup> (de Groote)
      - Homotopy Type Theory
 1. Implementing a Functional Language (depends on 0, 3)
    - Implement a checker for lambda calculus (viz. System F)
