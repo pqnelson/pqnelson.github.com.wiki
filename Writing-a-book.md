@@ -41,6 +41,7 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
      - Lambda-typed lambda calculus
        - ΛΔ (de Bruijn, "Generalizing Automath by means of a lambda-typed lambda calculus") which generalizes Nederpelt's Λ system
        - λ<sup>λ</sup> (de Groote's [Defining λ-Typed λ-Calculi by Axiomatizing the Typing Relation](https://members.loria.fr/PdeGroote/papers/stacs93.pdf))
+       - Matthias Weber, [An extended type system with lambda-typed lambda-expressions (extended version)](https://arxiv.org/abs/1803.06488), 150 pages
      - Homotopy Type Theory
        - Basically, if we replace what de Bruijn calls "Book Equality" `Is(Type, Term, Term)` with homotopy equivalence, we get HoTT
 1. Implementing a Functional Language (depends on 0, 3)
