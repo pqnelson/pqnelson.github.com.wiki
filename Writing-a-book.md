@@ -48,8 +48,18 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
    - Implement a checker for lambda calculus (viz. System F)
    - Abstract Machines
      - SECD
+       + [A Rational Deconstruction of Landin's SECD Machine](http://www.brics.dk/RS/03/33/)
+       + Mads Sig Ager, Olivier Danvy, Jan Midtgaard, "A functional correspondence between call-by-need evaluators and lazy abstract machines". _Information Processing Letters_ **90** (2004) 223–232
      - STG
    - Core Functional Language
+     - GHC Core (Haskell's pipeline is basically: Haskell Code -> Core -> STG -> C-- or LLVM IR -> Machine code) 
+       + [Dive into GHC: Targeting Core](http://www.stephendiehl.com/posts/ghc_03.html)
+       + [Reading GHC Core](https://stackoverflow.com/q/6121146/1296973)
+       + [An External Representation for the GHC Core Language](https://downloads.haskell.org/~ghc/7.8.1/docs/html/users_guide/an-external-representation-for-the-ghc-core-language-for-ghc-6.10.html)
+     - Generic Functional Language Core
+       + [Verified Low-Level Programming Embedded in F*](https://arxiv.org/abs/1703.00053)
+       + [Compiling Purely Functional Structured Programs](https://arxiv.org/abs/1703.05227v2)
+       + [Space Improvements and Equivalences in a Functional Core Language](https://arxiv.org/abs/1802.06498), 15 pages
    - Syntactic Sugar
 2. Automated Theorem Provers (depends on 0, 1)
    - Logic-based algorithms
