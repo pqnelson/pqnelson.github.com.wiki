@@ -52,10 +52,12 @@ I like how John Harrison implements algorithms in OCaml, but (a) I prefer Haskel
        + Mads Sig Ager, Olivier Danvy, Jan Midtgaard, "A functional correspondence between call-by-need evaluators and lazy abstract machines". _Information Processing Letters_ **90** (2004) 223–232
      - STG
    - Core Functional Language
-     - GHC Core (Haskell's pipeline is basically: Haskell Code -> Core -> STG -> C-- or LLVM IR -> Machine code) 
+     - GHC Core (Haskell's pipeline is basically: `Haskell Code -> Core -> STG -> C-- or LLVM IR -> Machine code`) 
        + [Dive into GHC: Targeting Core](http://www.stephendiehl.com/posts/ghc_03.html)
        + [Reading GHC Core](https://stackoverflow.com/q/6121146/1296973)
+       + [A formalization of GHC’s core language](https://typesandkinds.wordpress.com/2012/12/03/a-formalization-of-ghcs-core-language/)
        + [An External Representation for the GHC Core Language](https://downloads.haskell.org/~ghc/7.8.1/docs/html/users_guide/an-external-representation-for-the-ghc-core-language-for-ghc-6.10.html)
+       + Stanford page on [A Haskell Compiler](http://www.scs.stanford.edu/11au-cs240h/notes/ghc.html)
      - Generic Functional Language Core
        + [Verified Low-Level Programming Embedded in F*](https://arxiv.org/abs/1703.00053)
        + [Compiling Purely Functional Structured Programs](https://arxiv.org/abs/1703.05227v2)
