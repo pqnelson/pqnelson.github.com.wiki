@@ -11,3 +11,7 @@
 ## Ch. 46
 
 - "If he were a writer of taste or genius, we might suspect him of an elegant irony: but Theophylact is surely harmless." (fn)
+
+# Rapoport's _Fights, Games, and Debates_
+
+- "This book is mainly a vehicle for sharing intellectual experience." (p.12)
