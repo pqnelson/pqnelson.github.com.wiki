@@ -5,6 +5,7 @@
   - [Automated Theorem Proving](#automated-thm-proving)
 - [Programming](#programming)
   - [Algorithms](#algorithms)
+  - [C++](#cpp)
   - [Clojure](#clojure)
   - [D](#d-lang)
   - [Haskell](#haskell)
@@ -47,6 +48,12 @@ Despite its name, it's really "Treat math like a programming language, and if th
 ## Algorithms
 
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
+
+<a name="cpp" />
+
+## C++
+
+- [C++ Annotations](https://fbb-git.github.io/cppannotations/)
 
 <a name="clojure" />
 
