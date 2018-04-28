@@ -118,3 +118,16 @@ For some toy models:
 - SL Peyton Jones, DR Lester, [Implementing functional languages: a tutorial](https://www.microsoft.com/en-us/research/publication/implementing-functional-languages-a-tutorial/)
 - Alberto de la Encina, Ricardo Pena, [Formally Deriving an STG Machine](https://www.researchgate.net/profile/Ricardo_Pena5/publication/221336407_Formally_deriving_an_STG_machine/links/58a2e34445851598bac00ee7/Formally-deriving-an-STG-machine.pdf)
 - Rémi Douence and Pascal Fradet, [A Systematic Study of Functional Language Implementations](https://www.cs.purdue.edu/homes/suresh/590s-Fall2002/papers/SystematicFLImpl98.pdf)
+
+# C is the _Lingua Franca_
+
+OCaml is implemented in C, SML/NJ and (I think) Moscow Standard ML uses C, Haskell (GHC, Gofer/HUGS) uses C. The only language which doesn't use C is F#, and that's because C# is Microsoft's cash cow...or so I can infer/guess, the early history of F# is shrouded in mystery to me because it's not freely available nor is it openly discussed, and now F# is self-bootstrapped.
+
+Good C style, well, we can examine [xv6](https://github.com/mit-pdos/xv6-public) which has the following characteristics:
+
+- `struct` is usually defined in headers, sometimes (when used "locally") in `.c` files
+- the [only `typedefs` used](https://github.com/mit-pdos/xv6-public/search?utf8=%E2%9C%93&q=typedef&type=) are aliasing basic types (and 2 isolated `typedef` in umalloc.c, and 1 in mmu.h), all `struct` and `enum` types are still used as `struct mytype x` (as opposed to defining `typedef struct mytype mytype`)
+- [K&R indentation](https://en.wikipedia.org/wiki/Indentation_style#K&R) is used, and two spaces are the indentation length
+- enum values are uppercased, macro constants are uppercased, everything else is lowercased
+- there's an [average](http://line-count.herokuapp.com/mit-pdos/xv6-public) of 132 lines in any given `.c` file
+- seldom are functions longer than 40 lines
