@@ -1,5 +1,14 @@
 Simon Peyton Jones's book [The Implementation of Functional Programming Languages](https://www.microsoft.com/en-us/research/publication/the-implementation-of-functional-programming-languages/) is worth reading, it discusses implementing an ML-like programming language, compiling it to lambda calculus, then discusses optimizations. [CAML Light](https://caml.inria.fr/caml-light/index.en.html) realizes aspects of the book, compiling to the Categorical Abstract Machine (CAM). It might be worth while to look at this in greater detail.
 
+- [Algebraic Data Types](#adt)
+- [Abstract Machines](#abstract-machine)
+  - [STG](#stg)
+    - [STG Expressions](#stg-expressions)
+  - [Gofer's Machine](#gofer-machine)
+- [C is the _Lingua Franca_](#cee)
+
+<a name="adt" />
+
 # Algebraic Data Types
 
 - [What is the preferable memory layout of Algebraic Data Types?](https://stackoverflow.com/q/37417782/1296973) SO thread
@@ -51,9 +60,13 @@ Or something like that. Also see:
 
 - Diehl's [Write you a Haskell, part 10: Custom Datatypes](http://dev.stephendiehl.com/fun/009_datatypes.html)
 
+<a name="abstract-machines" />
+
 # Abstract Machines
 
 Apparently, the approach many languages take is to implement an "abstract machine" like an extension of the [SECD](https://en.wikipedia.org/wiki/SECD_machine), and compile down to that. GHC's abstract machine is the STG — spineless Tagless G-Machine.
+
+<a name="stg" />
 
 ## Haskell's Virtual Machine: The STG
 
@@ -119,9 +132,261 @@ For some toy models:
 - Alberto de la Encina, Ricardo Pena, [Formally Deriving an STG Machine](https://www.researchgate.net/profile/Ricardo_Pena5/publication/221336407_Formally_deriving_an_STG_machine/links/58a2e34445851598bac00ee7/Formally-deriving-an-STG-machine.pdf)
 - Rémi Douence and Pascal Fradet, [A Systematic Study of Functional Language Implementations](https://www.cs.purdue.edu/homes/suresh/590s-Fall2002/papers/SystematicFLImpl98.pdf)
 
+<a name="stg-expressions" />
+
+### STG Expressions
+
+An `GenStgExpr` is defined in [StgSyn.hs](https://github.com/ghc/ghc/blob/master/compiler/stgSyn/StgSyn.hs)
+
+```haskell
+{-
+************************************************************************
+*                                                                      *
+\subsection{STG expressions}
+*                                                                      *
+************************************************************************
+
+The @GenStgExpr@ data type is parameterised on binder and occurrence
+info, as before.
+
+************************************************************************
+*                                                                      *
+\subsubsection{@GenStgExpr@ application}
+*                                                                      *
+************************************************************************
+
+An application is of a function to a list of atoms [not expressions].
+Operationally, we want to push the arguments on the stack and call the
+function. (If the arguments were expressions, we would have to build
+their closures first.)
+
+There is no constructor for a lone variable; it would appear as
+@StgApp var []@.
+-}
+
+data GenStgExpr bndr occ
+  = StgApp
+        occ             -- function
+        [GenStgArg occ] -- arguments; may be empty
+
+{-
+************************************************************************
+*                                                                      *
+\subsubsection{@StgConApp@ and @StgPrimApp@---saturated applications}
+*                                                                      *
+************************************************************************
+
+There are specialised forms of application, for constructors,
+primitives, and literals.
+-}
+
+  | StgLit      Literal
+
+        -- StgConApp is vital for returning unboxed tuples or sums
+        -- which can't be let-bound first
+  | StgConApp   DataCon
+                [GenStgArg occ] -- Saturated
+                [Type]          -- See Note [Types in StgConApp] in UnariseStg
+
+  | StgOpApp    StgOp           -- Primitive op or foreign call
+                [GenStgArg occ] -- Saturated.
+                Type            -- Result type
+                                -- We need to know this so that we can
+                                -- assign result registers
+
+{-
+************************************************************************
+*                                                                      *
+\subsubsection{@StgLam@}
+*                                                                      *
+************************************************************************
+
+StgLam is used *only* during CoreToStg's work. Before CoreToStg has
+finished it encodes (\x -> e) as (let f = \x -> e in f)
+-}
+
+  | StgLam
+        (NonEmpty bndr)
+        StgExpr    -- Body of lambda
+
+{-
+************************************************************************
+*                                                                      *
+\subsubsection{@GenStgExpr@: case-expressions}
+*                                                                      *
+************************************************************************
+
+This has the same boxed/unboxed business as Core case expressions.
+-}
+
+  | StgCase
+        (GenStgExpr bndr occ)
+                    -- the thing to examine
+
+        bndr        -- binds the result of evaluating the scrutinee
+
+        AltType
+
+        [GenStgAlt bndr occ]
+                    -- The DEFAULT case is always *first*
+                    -- if it is there at all
+
+{-
+************************************************************************
+*                                                                      *
+\subsubsection{@GenStgExpr@: @let(rec)@-expressions}
+*                                                                      *
+************************************************************************
+
+The various forms of let(rec)-expression encode most of the
+interesting things we want to do.
+\begin{enumerate}
+\item
+\begin{verbatim}
+let-closure x = [free-vars] [args] expr
+in e
+\end{verbatim}
+is equivalent to
+\begin{verbatim}
+let x = (\free-vars -> \args -> expr) free-vars
+\end{verbatim}
+\tr{args} may be empty (and is for most closures).  It isn't under
+circumstances like this:
+\begin{verbatim}
+let x = (\y -> y+z)
+\end{verbatim}
+This gets mangled to
+\begin{verbatim}
+let-closure x = [z] [y] (y+z)
+\end{verbatim}
+The idea is that we compile code for @(y+z)@ in an environment in which
+@z@ is bound to an offset from \tr{Node}, and @y@ is bound to an
+offset from the stack pointer.
+
+(A let-closure is an @StgLet@ with a @StgRhsClosure@ RHS.)
+
+\item
+\begin{verbatim}
+let-constructor x = Constructor [args]
+in e
+\end{verbatim}
+
+(A let-constructor is an @StgLet@ with a @StgRhsCon@ RHS.)
+
+\item
+Letrec-expressions are essentially the same deal as
+let-closure/let-constructor, so we use a common structure and
+distinguish between them with an @is_recursive@ boolean flag.
+
+\item
+\begin{verbatim}
+let-unboxed u = an arbitrary arithmetic expression in unboxed values
+in e
+\end{verbatim}
+All the stuff on the RHS must be fully evaluated.
+No function calls either!
+
+(We've backed away from this toward case-expressions with
+suitably-magical alts ...)
+
+\item
+~[Advanced stuff here! Not to start with, but makes pattern matching
+generate more efficient code.]
+
+\begin{verbatim}
+let-escapes-not fail = expr
+in e'
+\end{verbatim}
+Here the idea is that @e'@ guarantees not to put @fail@ in a data structure,
+or pass it to another function. All @e'@ will ever do is tail-call @fail@.
+Rather than build a closure for @fail@, all we need do is to record the stack
+level at the moment of the @let-escapes-not@; then entering @fail@ is just
+a matter of adjusting the stack pointer back down to that point and entering
+the code for it.
+
+Another example:
+\begin{verbatim}
+f x y = let z = huge-expression in
+        if y==1 then z else
+        if y==2 then z else
+        1
+\end{verbatim}
+
+(A let-escapes-not is an @StgLetNoEscape@.)
+
+\item
+We may eventually want:
+\begin{verbatim}
+let-literal x = Literal
+in e
+\end{verbatim}
+\end{enumerate}
+
+And so the code for let(rec)-things:
+-}
+
+  | StgLet
+        (GenStgBinding bndr occ)    -- right hand sides (see below)
+        (GenStgExpr bndr occ)       -- body
+
+  | StgLetNoEscape
+        (GenStgBinding bndr occ)    -- right hand sides (see below)
+        (GenStgExpr bndr occ)       -- body
+
+{-
+%************************************************************************
+%*                                                                      *
+\subsubsection{@GenStgExpr@: @hpc@, @scc@ and other debug annotations}
+%*                                                                      *
+%************************************************************************
+
+Finally for @hpc@ expressions we introduce a new STG construct.
+-}
+
+  | StgTick
+    (Tickish bndr)
+    (GenStgExpr bndr occ)       -- sub expression
+
+-- END of GenStgExpr
+```
+
+<a name="gofer-machine" />
+
+## Gofer's Machine
+
+[Gofer](https://github.com/alekar/gofer) has a rather curious abstract machine worth studying. See section 9 of [Jones's writeup](http://web.cecs.pdx.edu/~mpj/pubs/RR-1030.pdf). It is more pantheistic than the GHC, borrowing from the three instruction machine, the G-machine, among others.
+
+<a name="cee" />
+
 # C is the _Lingua Franca_
 
-OCaml is implemented in C, SML/NJ and (I think) Moscow Standard ML uses C, Haskell (GHC, Gofer/HUGS) uses C. The only language which doesn't use C is F#, and that's because C# is Microsoft's cash cow...or so I can infer/guess, the early history of F# is shrouded in mystery to me because it's not freely available nor is it openly discussed, and now F# is self-bootstrapped.
+OCaml is implemented in C, SML/NJ and (I think) Moscow Standard ML uses C, Haskell (GHC, Gofer/HUGS) uses C. The only language which doesn't use C is F#, and that's because C# is Microsoft's cash cow...or so I can infer/guess, the early history of F# is shrouded in mystery to me because it's not freely available nor is it openly discussed, and now F# is self-bootstrapped. Mark Jones justifies using C for implementing Gofer ([section 3.1](http://web.cecs.pdx.edu/~mpj/pubs/RR-1030.pdf)):
+
+> One of the first decisions to be made was the choice
+> of implementation language. Given that Gofer was
+> intended to run on a wide variety of machines, including
+> small PCs with limited memory, the C language
+> was an obvious candidate. Even so, the decision
+> to use C was not easy; we believe that the development
+> of Gofer would have been both easier, and
+> less error-prone, had it been written in a strongly
+> typed functional language which it accepts. This approach
+> is often used by designers as a means of testing,
+> and of demonstrating confidence, in the use of
+> a new language for program development. For example,
+> Chalmers LML [4], Standard ML of New Jersey
+> [3] and Glasgow Haskell [12] are all able to compile
+> their own source code. However, each of these
+> systems requires substantial machine resources. In
+> addition, we were also concerned about bootstrapping;
+> each of the systems above relies on a compiler
+> to achieve reasonable performance, while Gofer was
+> originally conceived as an interpreter. Nevertheless,
+> even though Gofer was written in an imperative language,
+> it also shows strong influences from functional
+> programming.
+
+For what it's worth, Gofer implements a fairly decent Haskell environment in under [20k lines of C](http://line-count.herokuapp.com/alekar/gofer).
 
 Good C style, well, we can examine [xv6](https://github.com/mit-pdos/xv6-public) which has the following characteristics:
 
