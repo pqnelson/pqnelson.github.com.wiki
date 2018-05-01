@@ -396,3 +396,5 @@ Good C style, well, we can examine [xv6](https://github.com/mit-pdos/xv6-public)
 - enum values are uppercased, macro constants are uppercased, everything else is lowercased
 - there's an [average](http://line-count.herokuapp.com/mit-pdos/xv6-public) of 132 lines in any given `.c` file
 - seldom are functions longer than 40 lines
+
+(Curiously, if we were to print out xv6 source code --- which, including whitespace, is 8273 lines of code --- the `xv6.pdf` is 91 pages; [Hugs](https://github.com/pqnelson/Hugs) has 52674 lines of code in 61 `.c` files, including whitespace, which would produce something like 546 pages, assuming the number of pages is linear in the number of lines of code. [Gofer](https://github.com/pqnelson/gofer), in contrast, has 25 `.c` files consisting of a total of 25147 lines of code, including whitespace. This isn't far off, Hugs is 429 pages, when put on letter paper landscaped.)
