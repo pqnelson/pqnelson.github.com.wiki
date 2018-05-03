@@ -131,6 +131,8 @@ For some toy models:
 - SL Peyton Jones, DR Lester, [Implementing functional languages: a tutorial](https://www.microsoft.com/en-us/research/publication/implementing-functional-languages-a-tutorial/)
 - Alberto de la Encina, Ricardo Pena, [Formally Deriving an STG Machine](https://www.researchgate.net/profile/Ricardo_Pena5/publication/221336407_Formally_deriving_an_STG_machine/links/58a2e34445851598bac00ee7/Formally-deriving-an-STG-machine.pdf)
 - Rémi Douence and Pascal Fradet, [A Systematic Study of Functional Language Implementations](https://www.cs.purdue.edu/homes/suresh/590s-Fall2002/papers/SystematicFLImpl98.pdf)
+  - [A Taxonomy of Functional Language Implementations: Part I: Call by Value](https://hal.inria.fr/inria-00073908)
+  - [A Taxonomy of Functional Language Implementations Part II: Call-by-Name, Call-by-Need and Graph Reduction](https://hal.inria.fr/inria-00073642)
 
 <a name="stg-expressions" />
 
