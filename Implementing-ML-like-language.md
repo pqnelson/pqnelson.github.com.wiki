@@ -1,10 +1,11 @@
 Simon Peyton Jones's book [The Implementation of Functional Programming Languages](https://www.microsoft.com/en-us/research/publication/the-implementation-of-functional-programming-languages/) is worth reading, it discusses implementing an ML-like programming language, compiling it to lambda calculus, then discusses optimizations. [CAML Light](https://caml.inria.fr/caml-light/index.en.html) realizes aspects of the book, compiling to the Categorical Abstract Machine (CAM). It might be worth while to look at this in greater detail.
 
 - [Algebraic Data Types](#adt)
-- [Abstract Machines](#abstract-machine)
+- [Abstract Machines](#abstract-machines)
   - [STG](#stg)
     - [STG Expressions](#stg-expressions)
   - [Gofer's Machine](#gofer-machine)
+- [Reading List](#reading-list)
 - [C is the _Lingua Franca_](#cee)
 
 <a name="adt" />
@@ -101,6 +102,8 @@ This actually poses a challenge when using the LLVM as a backend for the GHC (fr
 > 
 > So the solution for LLVM is a new calling convention but how does this work? Well the calling convention passes arguments in the hardware registers that GHC expects to find the STG machine registers in. So on entry to any function they're in the correct place. Unlike with the NCG or C backend this doesn't exclusively reserve the registers, so in the middle of a function we can't guarantee that the STG machine registers will still be in the hardware registers, they may have been spilled to the stack. This is fine, in fact its an improvement. It allows LLVM to generate the most efficient register allocation, having more registers and flexibility than the other backends, while still maintaining compatibility with them since on any function entry the STG machine registers are guaranteed to be in the correct hardware registers.
 
+<a name="reading-list" />
+
 # Reading List
 
 Some random links on stuff related to Haskell GHC-implementation-details.
@@ -133,6 +136,14 @@ For some toy models:
 - Rémi Douence and Pascal Fradet, [A Systematic Study of Functional Language Implementations](https://www.cs.purdue.edu/homes/suresh/590s-Fall2002/papers/SystematicFLImpl98.pdf)
   - [A Taxonomy of Functional Language Implementations: Part I: Call by Value](https://hal.inria.fr/inria-00073908)
   - [A Taxonomy of Functional Language Implementations Part II: Call-by-Name, Call-by-Need and Graph Reduction](https://hal.inria.fr/inria-00073642)
+
+Eval/apply vs push/enter has been the dichotomy for semantics of eager and lazy languages (respectively), with graph reduction models as an optimized lazy approach to evaluation.
+
+- Simon Marlow and Simon Peyton Jones,
+  [Making a Fast Curry: Push/Enter vs. Eval/Apply for Higher-order Languages](https://www.microsoft.com/en-us/research/publication/make-fast-curry-pushenter-vs-evalapply/), 35 pages; paper that started it all...
+- Maciej Piróg, Jeremy Gibbons,
+  "From Push/Enter to Eval/Apply by Program Transformation".
+  [arXiv:1606.06380](https://arxiv.org/abs/1606.06380), 10 pages
 
 <a name="stg-expressions" />
 
