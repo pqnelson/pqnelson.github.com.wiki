@@ -2,6 +2,7 @@ Simon Peyton Jones's book [The Implementation of Functional Programming Language
 
 - [Algebraic Data Types](#adt)
 - [Abstract Machines](#abstract-machines)
+  - [Stack Machine](#stack-machine)
   - [STG](#stg)
     - [STG Expressions](#stg-expressions)
   - [Gofer's Machine](#gofer-machine)
@@ -66,6 +67,18 @@ Or something like that. Also see:
 # Abstract Machines
 
 Apparently, the approach many languages take is to implement an "abstract machine" like an extension of the [SECD](https://en.wikipedia.org/wiki/SECD_machine), and compile down to that. GHC's abstract machine is the STG — spineless Tagless G-Machine.
+
+Most (at least, all I have seen) are stack machines. At least, the SECD, the Categorical Abstract Machine, the Three Instruction Machine, and (I think) the G-Machine are all stack machines.
+
+<a name="stack-machine" />
+
+## Stack Machine
+
+- [Creating a Stack Machine with Haskell](https://www.andrevdm.com/posts/2016-05-28-haskellStackVm.html)
+- [How to build a simple stack machine](https://unnikked.ga/how-to-build-a-simple-stack-machine-74339969db32)
+- [Abstract Stack Machines](http://www.csd.uwo.ca/~moreno//CS447/Lectures/IntermediateCode.html/node2.html), lecture notes from  University of Western Ontario 
+- [Stack Based Virtual Machines - 1](http://andreabergia.com/stack-based-virtual-machines/) (an 8 part series)
+- Adam Chlipala, [Certified Stack Machine in Coq](http://adam.chlipala.net/cpdt/html/StackMachine.html)
 
 <a name="stg" />
 
