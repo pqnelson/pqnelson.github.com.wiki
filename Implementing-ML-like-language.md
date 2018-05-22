@@ -3,6 +3,9 @@ Simon Peyton Jones's book [The Implementation of Functional Programming Language
 - [Algebraic Data Types](#adt)
 - [Abstract Machines](#abstract-machines)
   - [Stack Machine](#stack-machine)
+  - [Categorical Abstract Machine](#cam)
+  - [Three Instruction Machine](#tim)
+  - [G-Machine](#g-machine)
   - [STG](#stg)
     - [STG Expressions](#stg-expressions)
   - [Gofer's Machine](#gofer-machine)
@@ -79,6 +82,38 @@ Most (at least, all I have seen) are stack machines. At least, the SECD, the Cat
 - [Abstract Stack Machines](http://www.csd.uwo.ca/~moreno//CS447/Lectures/IntermediateCode.html/node2.html), lecture notes from  University of Western Ontario 
 - [Stack Based Virtual Machines - 1](http://andreabergia.com/stack-based-virtual-machines/) (an 8 part series)
 - Adam Chlipala, [Certified Stack Machine in Coq](http://adam.chlipala.net/cpdt/html/StackMachine.html)
+
+<a name="cam" />
+
+## Categorical Abstract Machine
+
+The Categorical abstract machine is a generic stack machine, with a register storing the most recently popped value. It is well suited for strict/eager languages.
+
+- Ralf Hinze's [Categorical Abstract Machine](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.71.3358&rep=rep1&type=pdf)
+- G. Cousineau, P.-L. Curien, M. Mauny,
+  [The categorical abstract machine](https://doi.org/10.1016/0167-6423(87)90020-7).
+  _Science of Computer Programming_ **8** no.2 (1987) pp.173-202
+
+<a name="tim" />
+
+## Three Instruction Machine (TIM)
+
+- Jon Fairbairn, Stuart Wray, 
+  "Tim: A Simple, Lazy Abstract Machine to Execute Supercombinators".
+  [Eprint](https://pdfs.semanticscholar.org/a19d/894a2290e2eddca59dd0598c00c5c7dd6793.pdf)
+
+<a name="g-machine" />
+
+## G-Machine
+
+The Chalmers group implemented a lazy ML compiler using a G-Machine as the target abstract machine.
+
+- L. Augustsson and T. Johnsson,
+  "The Chalmers lazy ML-compiler".
+  _The Computer Journal_ **32** no.2 (1989) 127-141, [eprint](https://doi.org/10.1093/comjnl/32.2.127)
+- SL Peyton Jones and DR Lester,
+  [Implementing functional languages: a tutorial](https://www.microsoft.com/en-us/research/publication/implementing-functional-languages-a-tutorial/)
+- Zhi An NG, [G-machine](https://blog.ngzhian.com/g-machine.html) blog post
 
 <a name="stg" />
 
