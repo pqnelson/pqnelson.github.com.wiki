@@ -3,6 +3,7 @@
 - [Mathematics](#math)
 - [Logic](#logic)
   - [Automated Theorem Proving](#automated-thm-proving)
+- [Operating Systems](#os)
 - [Programming](#programming)
   - [Algorithms](#algorithms)
   - [C++](#cpp)
@@ -36,6 +37,18 @@ Despite its name, it's really "Treat math like a programming language, and if th
 - [Introduction to Automated Theorem Proving with Logtk](http://cedeela.fr/introduction-to-automated-theorem-proving-with-logtk.html)
 - Jean Gallier's book [Logic for Computer Science: Foundations of Automatic Theorem Proving](http://www.cis.upenn.edu/~jean/gbooks/logic.html)
 - [Metatheorem Blog](http://blog.metatheorem.org/)
+
+<a name="os" />
+
+# Operating Systems
+
+Operating systems have two major components at its heart, plus a bunch of really "nice to haves" (like networking): process management, file systems. The former (process management) is really the soul of operating systems (without it, you have no operating system). File systems are a nice-to-have component (you can have an operating system without one).
+
+- [A Constructive Look At TempleOS](http://www.codersnotes.com/notes/a-constructive-look-at-templeos/)
+- [xv6](https://pdos.csail.mit.edu/6.828/2017/xv6.html)
+- [raspberry-pi-os](https://github.com/s-matyukevich/raspberry-pi-os)
+
+See also my [Hard Disk Geometry Notes](../Hard-Disk-Geometry-Notes).
 
 <a name="programming" />
 
