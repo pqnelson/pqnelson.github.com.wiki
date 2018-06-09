@@ -117,6 +117,8 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - [Java Virtual Machine: the Essential Guide](https://anturis.com/blog/java-virtual-machine-the-essential-guide/)
 - My assorted [collection of links](https://github.com/pqnelson/pqnelson.github.com/wiki/Lambdas-in-Java---JVM-fun) on the JVM's Lambda implementation
 - [Brian Goetz - "Lambdas in Java: A peek under the hood" ](http://youtu.be/MLksirK9nnE), a talk at GOTO Aarhus 2013.
+- [JVM Internals](http://blog.jamesdbloom.com/JVMInternals.html)
+- [JVM Anatomy Park](https://shipilev.net/jvm-anatomy-park/)
 
 ### Garbage Collection
 
