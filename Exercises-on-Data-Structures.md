@@ -40,6 +40,25 @@ As Rob Pike [points out](https://www.lysator.liu.se/c/pikestyle.html)
 
 I should spend some time discussing further these four data structures...
 
+**Remark** (Hashing Function).
+I also should note the `djb2` hashing function for strings, which in C looks like:
+
+```c
+uint32_t
+djb2_hashCode(unsigned char *str) {
+    uint32_t hash = 5381;
+    int c;
+
+    while (c = *str++)
+        hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
+
+    return hash;
+}
+```
+
+It's a really good and fast hashing function for strings. Ostensibly, if we represent an object as an array of bytes, this could be used as well (quite dangerous though!). See also [Why are 5381 and 33 so important in the djb2 algorithm?](https://stackoverflow.com/q/1579721/1296973) and a discussion [About 5381](https://stackoverflow.com/a/13809282/1296973). 
+(End of Remark)
+
 # Sequence of exercises with motivation
 
 I suppose one approach is to notice how useful arrays are.
