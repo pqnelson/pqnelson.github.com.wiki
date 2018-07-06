@@ -27,6 +27,19 @@ There are, of course, abstract data types which do not fall under these four fam
  - Queue
  - Set
 
+As Rob Pike [points out](https://www.lysator.liu.se/c/pikestyle.html)
+
+> The following data structures are a complete list for almost all practical programs:
+>
+> - array
+> - linked list
+> - hash table
+> - binary tree 
+> 
+> Of course, you must also be prepared to collect these into compound data structures.
+
+I should spend some time discussing further these four data structures...
+
 # Sequence of exercises with motivation
 
 I suppose one approach is to notice how useful arrays are.
