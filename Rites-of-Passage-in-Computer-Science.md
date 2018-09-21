@@ -48,6 +48,7 @@ Since the '70s, "the" operating system _de rigueur_ has been Unix and its varian
 - [XV6](https://pdos.csail.mit.edu/6.828/2014/xv6.html)
 - [Angrave's crowd-sourced System Programming wiki-book](https://github.com/angrave/SystemProgramming/wiki)
 - Maurice J. Bach's _The Design of the UNIX Operating System_ (a really excellent book)
+- Carlos Fenollosa's [OS Tutorial](https://github.com/cfenollosa/os-tutorial)
 
 ## File Systems
 
