@@ -119,6 +119,7 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - [Brian Goetz - "Lambdas in Java: A peek under the hood" ](http://youtu.be/MLksirK9nnE), a talk at GOTO Aarhus 2013.
 - [JVM Internals](http://blog.jamesdbloom.com/JVMInternals.html)
 - [JVM Anatomy Park](https://shipilev.net/jvm-anatomy-park/)
+- [Understanding JVM Internals](https://www.cubrid.org/blog/understanding-jvm-internals)
 
 ### Garbage Collection
 
