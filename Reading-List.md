@@ -55,6 +55,7 @@ See also my [Hard Disk Geometry Notes](../Hard-Disk-Geometry-Notes).
 # Programming
 
 - [Bartosz Milewski's Blog](http://bartoszmilewski.com/)
+- [Let's Build a Simple Database: Writing a sqlite clone from scratch in C](https://cstack.github.io/db_tutorial/)
 
 <a name="algorithms" />
 
@@ -67,6 +68,7 @@ See also my [Hard Disk Geometry Notes](../Hard-Disk-Geometry-Notes).
 ## C++
 
 - [C++ Annotations](https://fbb-git.github.io/cppannotations/)
+- [C++ Internals](http://www.avabodh.com/cxxin/cxx.html)
 
 <a name="clojure" />
 
