@@ -15,3 +15,9 @@
 # Rapoport's _Fights, Games, and Debates_
 
 - "This book is mainly a vehicle for sharing intellectual experience." (p.12)
+
+# Lord of the Rings (Trilogy)
+
+## Return of the King,
+
+- "Yet in the wizard’s face he saw at first only lines of care and sorrow; though as he looked more intently he perceived that under all there was a great joy: a fountain of mirth enough to set a kingdom laughing, were it to gush forth." (Book 5, Ch. 1)
