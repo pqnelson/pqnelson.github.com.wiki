@@ -99,3 +99,7 @@ What if a block is 4096 bytes and a pointer is 4-bytes? What's the largest file 
 
 - [Anatomy of Linux File System](https://web.archive.org/web/20150509080554/http://www.ibm.com/developerworks/linux/library/l-linux-filesystem/)
 - [Ext3 for large filesystems](https://lwn.net/Articles/187321/)
+
+# References
+
+- [Challenging projects every programmer should try](http://web.eecs.utk.edu/~azh/blog/challengingprojects.html)
