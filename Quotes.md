@@ -9,6 +9,10 @@
 
 - "But if the deadly spirit of fanaticism perverted the heart and understanding of a virtuous prince, it must, at the same time, be confessed that the real sufferings of the Christians were inflamed and magnified by human passions and religious enthusiasm. The meekness and resignation which had distinguished the primitive disciples of the gospel, was the object of the applause, rather than of the imitation of their successors."
 
+## Ch. 35
+
+- "The revolution of ages may bring round the same calamities; but ages may revolve without producing a Tacitus to describe them." (Footnote)
+
 ## Ch. 37
 
 - "The stories of Paul, Hilarion, and Malchus, by the same author, are admirably told: and **the only defect of these pleasing compositions is the want of truth and common sense.**" (fn, emphasis mine)
