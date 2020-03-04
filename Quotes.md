@@ -25,6 +25,18 @@
 
 - "If he were a writer of taste or genius, we might suspect him of an elegant irony: but Theophylact is surely harmless." (fn)
 
+# Moby-Dick
+
+## Chapter 16
+
+- "A noble craft, but somehow a most melancholy! All noble things are touched with that."
+- "They are fighting Quakers; they are Quakers with a vengeance."
+- "How now in the contemplative evening of his days, the pious Bildad reconciled these things in the reminiscence, I do not know; but it did not seem to concern him much, and very probably he had long since come to the sage and sensible conclusion that **a man’s religion is one thing, and this practical world quite another. This world pays dividends.**" (emphasis mine)
+
+## Chapter 32
+
+- "But I now leave my cetological System standing thus unfinished, even as the great Cathedral of Cologne was left, with the crane still standing upon the top of the uncompleted tower. For small erections may be finished by their first architects; grand ones, true ones, ever leave the copestone to posterity. God keep me from ever completing anything. This whole book is but a draught—nay, but the draught of a draught. Oh, Time, Strength, Cash, and Patience!"
+
 # Rapoport's _Fights, Games, and Debates_
 
 - "This book is mainly a vehicle for sharing intellectual experience." (p.12)
