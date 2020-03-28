@@ -14,6 +14,7 @@
   * [Physics-related Notation](#symbols-physics)
 
 <a name="author-info" />
+
 # Author Information
 
 Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{}` macros, other times (e.g. `article`) it doesn't. But I'd like to have the information be present.
@@ -34,8 +35,8 @@ Sometimes the document class (e.g., `amsart`) contains `\email{}` and `\address{
 \makeatother
 ```
 
-<a name="section-font" />
 # Section Font
+
 I always like using bold sans serif for my sections (it's what Knuth uses in *The Art of Computer Programming*).
 
 ```latex
@@ -45,7 +46,6 @@ I always like using bold sans serif for my sections (it's what Knuth uses in *Th
 \titleformat*{\subsubsection}{\bfseries\sffamily}
 ```
 
-<a name="chunk" />
 # Chunking
 
 I like to write notes with an outline in mind. I usually have self-contained "chunks", usually numbered and sometimes with a summary in bold.
@@ -82,6 +82,7 @@ I like to write notes with an outline in mind. I usually have self-contained "ch
 ```
 
 <a name="arxiv" />
+
 # Arxiv Link
 
 When I cite an article, I'd like to cite ArXiv as `\arXiv{category/number}` for older papers and `\arXiv[category]{number}` for newer articles. 
@@ -95,7 +96,9 @@ When I cite an article, I'd like to cite ArXiv as `\arXiv{category/number}` for 
 \def\@arXivWithout#1{\texttt{\href{http://arxiv.org/abs/#1}{arXiv:#1}}}
 \makeatother
 ```
+
 <a name="dbend" />
+
 # Dangerous Bend
 
 A variation on Bourbaki's Dangerous Bend symbol. I make the font-size smaller, and have some extra whitespace padding the "dangerous thinking".
@@ -115,6 +118,7 @@ A variation on Bourbaki's Dangerous Bend symbol. I make the font-size smaller, a
 {\medbreak\par}
 ```
 <a name="metapost" />
+
 # Metapost Graphics
 I use some variety of `pdflatex` when compiling, which throws errors when I use Metapost generated graphics. The workaround this:
 ```latex
@@ -125,9 +129,12 @@ I use some variety of `pdflatex` when compiling, which throws errors when I use 
 \fi
 ```
 <a name="symbols" />
+
 # Symbols
 I standardize my notation using macros.
+
 <a name="symbols-calculus"> 
+
 ## Calculus Related
 I stole these from Springer-Verlag's monograph document class.
 ```latex
@@ -142,7 +149,8 @@ Also note for integrals, we should write:
 ```latex
 F(x) = \int f(x)\,\D x
 ```
-<a name="symbols-set" />  
+<a name="symbols-set" /> 
+ 
 ## Set Theory Related
 To simplify some set theory related notation, we write:
 
@@ -172,7 +180,9 @@ To simplify some set theory related notation, we write:
 \let\oldemptyset\emptyset
 \let\varemptyset\varnothing
 ```
+
 <a name="symbols-physics" />  
+
 ## Physics Related
 There are some idiosyncratic notations used in physics, which I keep abstracted as macros for my own sanity.
 ```latex
