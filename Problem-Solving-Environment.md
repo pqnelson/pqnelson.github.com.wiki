@@ -28,6 +28,17 @@ Ideally, I would like to do things like ask my system to model the temperature o
 
 It would be nice to ask our assistant if a given differential equation was [stiff](https://en.wikipedia.org/wiki/Stiff_equation) or not.
 
+## Example Problems
+
+- Solve equations algebraically
+- ([Novak](http://www.cs.utexas.edu/users/novak/cs378.html)) Write a function `(solveqns eqns vals v)` that attempts to solve the list of equations `eqns` for variable `v` given an association list of values `vals`.
+   1. If the desired variable `v` has a value defined in `vals`, the problem is solved, and the value can be returned.
+   2. Otherwise, look through the list of equations to see if there is an equation that has _exactly one_ unknown. If so, the equation can be solved for that variable using `solve`, and the value of the variable can be found using `myevalb` with `vals`. Add the new variable and value to `vals` and call `solveqns` recursively to try again.
+   3. If all the equations have been examined and none of them can be solved, return `nil`. 
+- Give me the trajectory of the Earth around the Sun
+  + Give me the trajectory of the Moon around the Earth, in the Sun's frame
+
+
 ## "Correct" Answers
 
 **Goal:** I really want to get "the right answer", even if using Eulerian means (e.g., `(sum n (n 1 infinity)) == -1/12` is permissible).
@@ -61,13 +72,20 @@ Tactics transform goals.
 
 It would be nice to have something like [Snark](https://github.com/theoremprover-museum/SNARK), with `defclass` hooked into registering a new Snark sort...
 
-- Frederic Peschansk, [A Lisp Way to Type Theory and Formal Proofs](https://hal.archives-ouvertes.fr/hal-01563373/document) introduces [LaTTe](https://github.com/latte-central/LaTTe/), a little proof assistant based on the Calculus of Constructions
+- Frederic Peschansk, [A Lisp Way to Type Theory and Formal Proofs](https://hal.archives-ouvertes.fr/hal-01563373/document) introduces [LaTTe](https://github.com/latte-central/LaTTe/), a little proof assistant based on the Calculus of Constructions, its [core.clj](https://github.com/latte-central/LaTTe/blob/master/src/latte/core.clj.md) and [example](https://nextjournal.com/zampino/latte-cantor) seems well documented
+  + Its [kernel](https://github.com/latte-central/latte-kernel/) is in a separate repo, which seems odd.
 
+## Math Subtlety
+
+Physics works within the complex numbers implicitly. Branch cuts need to be handled properly.
+
+- John D Cook, [Branch cuts and Common Lisp](https://www.johndcook.com/blog/2016/12/17/branch-cuts-and-common-lisp/) discusses subtleties around, e.g., logarithms with complex numbers
 
 # References
 - Sanjiva Weerawarana, [Problem Solving Environments for Partial Differential Equation Based Applications](https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=2157&context=cstech) thesis, Purdue 1994
 - Elias N. Houstis, John R. Rice, [On the future of problem solving environments](https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=2486&context=cstech), 2000
 - Richard J Fateman, [Problem solving environments and symbolic computation](https://people.eecs.berkeley.edu/~fateman/papers/pse.pdf)
+- Richard Fateman's [Building Algebra Systems by Overloading Lisp](https://people.eecs.berkeley.edu/~fateman/generic/overload-small.pdf) (and [code](https://people.eecs.berkeley.edu/~fateman/generic/)), extended version [Building Algebra Systems by Overloading Lisp: Automatic Differentiation](https://people.eecs.berkeley.edu/~fateman/generic/overload-AD.pdf)
 
 ## Common Lisp
 
