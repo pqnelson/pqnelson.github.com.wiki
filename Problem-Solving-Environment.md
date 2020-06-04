@@ -61,6 +61,8 @@ Tactics transform goals.
 
 It would be nice to have something like [Snark](https://github.com/theoremprover-museum/SNARK), with `defclass` hooked into registering a new Snark sort...
 
+- Frederic Peschansk, [A Lisp Way to Type Theory and Formal Proofs](https://hal.archives-ouvertes.fr/hal-01563373/document) introduces [LaTTe](https://github.com/latte-central/LaTTe/), a little proof assistant based on the Calculus of Constructions
+
 
 # References
 - Sanjiva Weerawarana, [Problem Solving Environments for Partial Differential Equation Based Applications](https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=2157&context=cstech) thesis, Purdue 1994
