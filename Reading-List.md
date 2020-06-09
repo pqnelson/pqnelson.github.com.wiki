@@ -142,15 +142,25 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 
 ## Lisp
 
+
+- Paul Graham's [On Lisp](https://sep.yimg.com/ty/cdn/paulgraham/onlisp.pdf?t=1564708198&) is a good first book
+- [Practical Common Lisp](http://www.gigamonkeys.com/book/)
+- Peter Norvig's [Paradigms of AI](https://github.com/norvig/paip-lisp) is now free online (put online by author)
+- [Style Guide](https://lisp-lang.org/style-guide/)
+  + I dislike the predicate convention (suffix `-p` for compound names, and suffix `p` for simple names). I'm more tempted to stick to Clojure's convention (suffix `?` for predicates)
+- [A Road to Common Lisp](https://stevelosh.com/blog/2018/08/a-road-to-common-lisp/)
+  + I disagree with the author's contention that a package could be split across multiple files; it _could_, but it's bad style (locating an identifier's definition becomes quite a bit harder).
+
 Lisp isn't just a language: it's a cult. Err, I mean, way of life.
 
 - StumpWM is a window manager written in Common Lisp
   + [Raspberry Pi for Common Lisp Development](http://frodation.org/urlaub.html)
   + [In the Mood for Lisp](https://danielsz.github.io/blog/blog_on_lisp.html), written in 2013, though SBCL now supports ARM
-- Peter Norvig's [Paradigms of AI](https://github.com/norvig/paip-lisp) is now free online (put online by author)
-- [Practical Common Lisp](http://www.gigamonkeys.com/book/)
+  + [Example config](http://www.xsteve.at/prg/stumpwm/)
 - [Lisp: Good News, Bad News, How to Win Big](https://www.dreamsongs.com/WIB.html)
-
+- [LaTTe](https://github.com/latte-central/) is a declarative-style theorem prover (CoC foundations) written in Clojure
+  + Challenge: translate the MML to Lispy syntax. (Not necessarily checkable by LaTTe, just change the syntax to use S-expressions)
+- [How Lisp Became God's Own Programming Language](https://twobithistory.org/2018/10/14/lisp.html)
 
 <a name="hardware" />
 
