@@ -11,6 +11,7 @@
   - [D](#d-lang)
   - [Haskell](#haskell)
   - [Java Virtual Machine](#jvm)
+  - [Lisp](#lisp)
 - [Hardware](#hardware)
 - [Literature](#literature)
 
@@ -136,6 +137,20 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - Hanbing Liu, "Formal Specification and Verification of a JVM and its Bytecode Verifier" Doctoral Thesis (2006) [Eprint](http://www.lib.utexas.edu/etd/d/2006/liuh22941/liuh22941.pdf), 332 pages, pdf.
 - J. Strother Moore and George Porter, "An Executable Formal Java Virtual Machine Thread Model". In *Java Virtual Machine Research and Technology Symposium (JVM '01)*, USENIX, April, 2001. [Eprint](http://www.cs.utexas.edu/users/moore/publications/m4/model.ps.gz)
 - J. Strother Moore, Robert Krug, Hanbing Liu, George Porter, "Formal Models of Java at the JVM Level: A Survey from the ACL2 Perspective". In *Workshop on Formal Techniques for Java Programs*, 2001. [Eprint](http://cseweb.ucsd.edu/~gmporter/papers/formaljvm-ecoop01.pdf), 10 pages.
+
+<a name="lisp" />
+
+## Lisp
+
+Lisp isn't just a language: it's a cult. Err, I mean, way of life.
+
+- StumpWM is a window manager written in Common Lisp
+  + [Raspberry Pi for Common Lisp Development](http://frodation.org/urlaub.html)
+  + [In the Mood for Lisp](https://danielsz.github.io/blog/blog_on_lisp.html), written in 2013, though SBCL now supports ARM
+- Peter Norvig's [Paradigms of AI](https://github.com/norvig/paip-lisp) is now free online (put online by author)
+- [Practical Common Lisp](http://www.gigamonkeys.com/book/)
+- [Lisp: Good News, Bad News, How to Win Big](https://www.dreamsongs.com/WIB.html)
+
 
 <a name="hardware" />
 
