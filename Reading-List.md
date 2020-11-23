@@ -156,7 +156,7 @@ Some random blog posts giving opinions and history to Lisp.
 - [Some Observations About LISP](https://dirkmittler.homeip.net/blog/archives/1368)
 - [Common Lisp in Practice](http://atomized.org/blog/2020/07/06/common-lisp-in-practice/)
 - [How Lisp Became God's Own Programming Language](https://twobithistory.org/2018/10/14/lisp.html)
-
+- [Starting with Common Lisp in 2020](http://dnaeon.github.io/starting-with-common-lisp-in-2020/)
 
 Lisp isn't just a language: it's a cult. Err, I mean, way of life.
 
@@ -171,6 +171,7 @@ Lisp isn't just a language: it's a cult. Err, I mean, way of life.
   + Reference for [Mizar Syntax](http://mizar.uwb.edu.pl/version/current/doc/syntax.txt)
   + Also the [Journal of Formalized Mathematics](http://mizar.org/JFM/)
 - [The weaknesses of SBCL's type propagation](https://pvk.ca/Blog/2013/11/22/the-weaknesses-of-sbcls-type-propagation/)
+- [Immutable Persistent Data Structures in Common Lisp](http://blog.thezerobit.com/2012/07/21/immutable-persistent-data-structures-in-common-lisp.html)
 
 <a name="hardware" />
 
