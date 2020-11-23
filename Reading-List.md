@@ -146,8 +146,10 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - Paul Graham's [On Lisp](https://sep.yimg.com/ty/cdn/paulgraham/onlisp.pdf?t=1564708198&) is a good first book
 - [Practical Common Lisp](http://www.gigamonkeys.com/book/)
 - Peter Norvig's [Paradigms of AI](https://github.com/norvig/paip-lisp) is now free online (put online by author)
+- [Building Problem Solvers](https://www.qrg.northwestern.edu/bps/BPS-Searchable.pdf) is now free online (put online by the authors)
 - [Style Guide](https://lisp-lang.org/style-guide/)
   + I dislike the predicate convention (suffix `-p` for compound names, and suffix `p` for simple names). I'm more tempted to stick to Clojure's convention (suffix `?` for predicates)
+- Google's [Common Lisp Style Guide](https://google.github.io/styleguide/lispguide.xml)
 
 Some random blog posts giving opinions and history to Lisp.
 
@@ -172,6 +174,14 @@ Lisp isn't just a language: it's a cult. Err, I mean, way of life.
   + Also the [Journal of Formalized Mathematics](http://mizar.org/JFM/)
 - [The weaknesses of SBCL's type propagation](https://pvk.ca/Blog/2013/11/22/the-weaknesses-of-sbcls-type-propagation/)
 - [Immutable Persistent Data Structures in Common Lisp](http://blog.thezerobit.com/2012/07/21/immutable-persistent-data-structures-in-common-lisp.html)
+- [Symbols and Namespaces in Clojure and Common Lisp](http://blogish.nomistech.com/clojure/clojure-symbols-vs-lisp-symbols/)
+
+As far as doing mathy stuff with Common Lisp, Richard Fateman discusses in a number of papers overloading Lisp to get a CAS. I'm personally more interested in writing a "problem solving environment" (PSE) using Common Lisp for mathematics and physics (and the other hard sciences).
+
+- R. Fateman [Building Algebra Systems by Overloading Lisp: Automatic Differentiation](https://people.eecs.berkeley.edu/~fateman/generic/overload-AD.pdf), pdf.
+- [cl-autodiff](https://github.com/masonium/cl-autodiff)
+- [Problem Solving Environments and Symbolic Computation](https://people.eecs.berkeley.edu/~fateman/papers/pse.pdf)
+- Novak's [Exercise on Symbolic algebra](https://www.cs.utexas.edu/users/novak/asg-symdif.html) and [ISAAC](https://www.cs.utexas.edu/users/novak/physics.html) in particular
 
 <a name="hardware" />
 
