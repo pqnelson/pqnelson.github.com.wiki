@@ -148,8 +148,15 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - Peter Norvig's [Paradigms of AI](https://github.com/norvig/paip-lisp) is now free online (put online by author)
 - [Style Guide](https://lisp-lang.org/style-guide/)
   + I dislike the predicate convention (suffix `-p` for compound names, and suffix `p` for simple names). I'm more tempted to stick to Clojure's convention (suffix `?` for predicates)
+
+Some random blog posts giving opinions and history to Lisp.
+
 - [A Road to Common Lisp](https://stevelosh.com/blog/2018/08/a-road-to-common-lisp/)
   + I disagree with the author's contention that a package could be split across multiple files; it _could_, but it's bad style (locating an identifier's definition becomes quite a bit harder).
+- [Some Observations About LISP](https://dirkmittler.homeip.net/blog/archives/1368)
+- [Common Lisp in Practice](http://atomized.org/blog/2020/07/06/common-lisp-in-practice/)
+- [How Lisp Became God's Own Programming Language](https://twobithistory.org/2018/10/14/lisp.html)
+
 
 Lisp isn't just a language: it's a cult. Err, I mean, way of life.
 
@@ -157,10 +164,12 @@ Lisp isn't just a language: it's a cult. Err, I mean, way of life.
   + [Raspberry Pi for Common Lisp Development](http://frodation.org/urlaub.html)
   + [In the Mood for Lisp](https://danielsz.github.io/blog/blog_on_lisp.html), written in 2013, though SBCL now supports ARM
   + [Example config](http://www.xsteve.at/prg/stumpwm/)
+  + [Hacking StumpWM with Common Lisp](https://kaashif.co.uk/2015/06/28/hacking-stumpwm-with-common-lisp/)
 - [Lisp: Good News, Bad News, How to Win Big](https://www.dreamsongs.com/WIB.html)
 - [LaTTe](https://github.com/latte-central/) is a declarative-style theorem prover (CoC foundations) written in Clojure
   + Challenge: translate the MML to Lispy syntax. (Not necessarily checkable by LaTTe, just change the syntax to use S-expressions)
-- [How Lisp Became God's Own Programming Language](https://twobithistory.org/2018/10/14/lisp.html)
+  + Reference for [Mizar Syntax](http://mizar.uwb.edu.pl/version/current/doc/syntax.txt)
+- [The weaknesses of SBCL's type propagation](https://pvk.ca/Blog/2013/11/22/the-weaknesses-of-sbcls-type-propagation/)
 
 <a name="hardware" />
 
