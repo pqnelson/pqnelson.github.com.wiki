@@ -169,6 +169,7 @@ Lisp isn't just a language: it's a cult. Err, I mean, way of life.
 - [LaTTe](https://github.com/latte-central/) is a declarative-style theorem prover (CoC foundations) written in Clojure
   + Challenge: translate the MML to Lispy syntax. (Not necessarily checkable by LaTTe, just change the syntax to use S-expressions)
   + Reference for [Mizar Syntax](http://mizar.uwb.edu.pl/version/current/doc/syntax.txt)
+  + Also the [Journal of Formalized Mathematics](http://mizar.org/JFM/)
 - [The weaknesses of SBCL's type propagation](https://pvk.ca/Blog/2013/11/22/the-weaknesses-of-sbcls-type-propagation/)
 
 <a name="hardware" />
