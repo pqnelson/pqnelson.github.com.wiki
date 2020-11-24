@@ -183,6 +183,10 @@ As far as doing mathy stuff with Common Lisp, Richard Fateman discusses in a num
 - [Problem Solving Environments and Symbolic Computation](https://people.eecs.berkeley.edu/~fateman/papers/pse.pdf)
 - Novak's [Exercise on Symbolic algebra](https://www.cs.utexas.edu/users/novak/asg-symdif.html) and [ISAAC](https://www.cs.utexas.edu/users/novak/physics.html) in particular
 
+Idioms.
+
+- [Why I Like CALL-WITH-* Style In Macros](http://random-state.net/log/3390120648.html)
+
 <a name="hardware" />
 
 # Hardware
