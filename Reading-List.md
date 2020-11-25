@@ -6,6 +6,7 @@
 - [Operating Systems](#os)
 - [Programming](#programming)
   - [Algorithms](#algorithms)
+  - [C](#cee)
   - [C++](#cpp)
   - [Clojure](#clojure)
   - [D](#d-lang)
@@ -63,6 +64,14 @@ See also my [Hard Disk Geometry Notes](../Hard-Disk-Geometry-Notes).
 ## Algorithms
 
 - [Algorithmist Wiki](http://www.algorithmist.com/index.php/Main_Page) a collection of algorithms, and basic analyses thereof...
+
+<a name="cee" />
+
+## C
+
+- [Inside the C Standard Library](https://begriffs.com/posts/2019-01-19-inside-c-standard-lib.html)
+- [C Portability Lessons from Weird Machines](https://begriffs.com/posts/2018-11-15-c-portability.html)
+- [Into the Depths of C: Elaborating the De Facto Standards](https://www.cl.cam.ac.uk/~km569/into_the_depths_of_C.pdf) (pdf)
 
 <a name="cpp" />
 
