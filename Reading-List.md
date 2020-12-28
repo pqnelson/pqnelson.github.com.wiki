@@ -133,6 +133,10 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 - [JVM Anatomy Park](https://shipilev.net/jvm-anatomy-park/)
 - [Understanding JVM Internals](https://www.cubrid.org/blog/understanding-jvm-internals)
 
+- JVM 8
+  + [`klass.h`](https://github.com/openjdk/jdk/blob/jdk8-b119/hotspot/src/share/vm/oops/klass.hpp)
+  + [`markOop.h`](https://github.com/openjdk/jdk/blob/jdk8-b119/hotspot/src/share/vm/oops/markOop.hpp) which became [`markWord.h`](https://github.com/openjdk/jdk/blob/jdk-17%2B2/src/hotspot/share/oops/markWord.hpp) at some point...
+
 ### Garbage Collection
 
 - [Java Memory Management Pragmatics](http://shipilev.net/blog/2014/jmm-pragmatics/)
