@@ -22,6 +22,10 @@
 
 - [Kan Extension Seminar](http://www.math.harvard.edu/~eriehl/kan/) reading group about category theory papers.
 
+## Youtube Lecture Series
+
+- [Functional Analysis](https://www.youtube.com/playlist?list=PLBh2i93oe2qsGKDOsuVVw-OCAfprrnGfr)
+
 <a name="logic" />
 
 # Logic
