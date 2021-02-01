@@ -1,8 +1,12 @@
+Random lecture series I have found on Youtube, with an emphasis on math, physics, computer science, and climate science.
+
 # Climate and Meteorology
 
 - [Yale Intro to Meteorology](https://www.youtube.com/playlist?list=PLkUjvobcQS8YGbXinRsEY_2WabKqrPJ4s)
 
 # Computer Science
+
+- [SICP lectures](https://www.youtube.com/playlist?list=PLE18841CABEA24090)
 
 ## Operating Systems
 
@@ -10,6 +14,10 @@
 - [Carnegie Mellon CS 134](https://www.youtube.com/playlist?list=PL2Yggtk_pK6-R9ehjj0AoTnWrNOLChuld)
 
 # Mathematics
+
+## Multivariable Calculus
+
+- [MIT 18.02](https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38)
 
 ## Linear Algebra
 
