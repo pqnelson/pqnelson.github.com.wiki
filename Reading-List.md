@@ -63,6 +63,15 @@ See also my [Hard Disk Geometry Notes](../Hard-Disk-Geometry-Notes).
 - [Bartosz Milewski's Blog](http://bartoszmilewski.com/)
 - [Let's Build a Simple Database: Writing a sqlite clone from scratch in C](https://cstack.github.io/db_tutorial/)
 
+- Barbara Liskov's "Seven Papers every programmer should read" include:
+  1. Dijkstra, E. W. (1968). Letters to the editor: go to statement considered harmful. _Communications of the ACM_, **11**(3), 147-148.
+  2. Wirth, N. (1971). Program development by stepwise refinement. _Communications of the ACM_, **14**(4), 221-227. [Preprint](https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/80846/eth-3026-01.pdf?sequence=1)
+  3. Parnas, D. L. (1971). Information distribution aspects of design methodology.
+  4. Dahl, O. J., & Hoare, C. A. R. (1972). Chapter III: _Hierarchical program structures_ (pp. 175-220). Academic Press Ltd.
+  5. Morris Jr, J. H. (1973). Protection in programming languages. _Communications of the ACM_, **16**(1), 15-21.
+  6. Liskov, B., & Zilles, S. (1974, March). Programming with abstract data types. In _ACM Sigplan Notices_ (Vol. 9, No. 4, pp. 50-59). ACM.
+  7. Liskov, B. H. (1972, December). A design methodology for reliable software systems. In _Proceedings of the December 5-7, 1972, fall joint computer conference, part I_ (pp. 191-199). ACM.
+
 <a name="algorithms" />
 
 ## Algorithms
