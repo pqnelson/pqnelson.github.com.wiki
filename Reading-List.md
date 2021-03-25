@@ -113,7 +113,7 @@ Also see [Make a Lisp](https://github.com/kanaka/mal) for the nuts and bolts of 
 
 ## Haskell
 
-- [Code & Co.](http://jozefg.bitbucket.org/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.org/posts/2014-02-10-types-kinds-and-sorts.html))
+- [Code & Co.](http://jozefg.bitbucket.io/) discusses quite a few fascinating topics (e.g., [Types and Kinds and Sorts, Oh My!](http://jozefg.bitbucket.io/posts/2014-02-10-types-kinds-and-sorts.html))
 - [What I Wish I Knew When Learning Haskell 2.1](http://dev.stephendiehl.com/hask/)
 - [Learning Haskell](http://www.haskell.org/haskellwiki/Learning_Haskell), a great annotated bibliography of tutorials on Haskell
 - Stephen Diehl's [Blog](http://www.stephendiehl.com/) has nifty stuff
